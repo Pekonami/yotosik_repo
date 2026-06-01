@@ -1,0 +1,24 @@
+<% if current_persona.id == @conversacion.comprador_id %>
+  <% unless ResenaVendedor.exists?(conversacion: @conversacion, comprador: current_persona) %>
+    <div class="seller-review-form">
+      <h3>Calificar al vendedor</h3>
+      <%= form_with scope: :resena_vendedor, url: "/conversaciones/#{@conversacion.id}/resenas_vendedor", local: true do |f| %>
+        <div class="field">
+          <%= f.label :calificacion, "Calificación (1-5)" %>
+          <%= f.select :calificacion, options_for_select((1..5).map { |n| [n, n] }), {}, class: "form-control" %>
+        </div>
+        <div class="field">
+          <%= f.label :titulo %>
+          <%= f.text_field :titulo, class: "form-control" %>
+        </div>
+        <div class="field">
+          <%= f.label :comentario %>
+          <%= f.text_area :comentario, class: "form-control", rows: 3 %>
+        </div>
+        <div class="actions">
+          <%= f.submit "Enviar calificación", class: "btn btn--primary" %>
+        </div>
+      <% end %>
+    </div>
+  <% end %>
+<% end %>

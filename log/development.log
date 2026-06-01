@@ -1,0 +1,1255 @@
+Started GET "/" for 127.0.0.1 at 2026-06-01 13:03:20 -0400
+  [1m[36mActiveRecord::SchemaMigration Load (5.0ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='Ucdigital'*/[0m
+Processing by HomeController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering home/index.html.erb within layouts/application
+  Rendered home/index.html.erb within layouts/application (Duration: 1.6ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 9.1ms | GC: 0.0ms)
+Completed 200 OK in 39ms (Views: 14.0ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/" for 127.0.0.1 at 2026-06-01 13:04:20 -0400
+Processing by HomeController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering home/index.html.erb within layouts/application
+  Rendered home/index.html.erb within layouts/application (Duration: 3.9ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 26.0ms | GC: 1.1ms)
+Completed 200 OK in 31ms (Views: 28.5ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 1.2ms)
+
+
+Started GET "/" for 127.0.0.1 at 2026-06-01 13:07:12 -0400
+  [1m[36mActiveRecord::SchemaMigration Load (1.5ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='Ucdigital'*/[0m
+Processing by HomeController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering home/index.html.erb within layouts/application
+  Rendered home/index.html.erb within layouts/application (Duration: 1.0ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 12.5ms | GC: 0.0ms)
+Completed 200 OK in 26ms (Views: 14.9ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/personas/sign_up" for 127.0.0.1 at 2026-06-01 13:07:15 -0400
+Processing by Devise::RegistrationsController#new as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering devise/registrations/new.html.erb within layouts/application
+  Rendered devise/shared/_error_messages.html.erb (Duration: 0.4ms | GC: 0.0ms)
+  Rendered devise/shared/_links.html.erb (Duration: 0.8ms | GC: 0.0ms)
+  Rendered devise/registrations/new.html.erb within layouts/application (Duration: 13.1ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 14.8ms | GC: 0.0ms)
+Completed 200 OK in 88ms (Views: 19.9ms | ActiveRecord: 26.5ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/catalogo" for 127.0.0.1 at 2026-06-01 13:07:15 -0400
+Processing by CatalogoController#index as HTML
+  [1m[36mProducto Count (90.4ms)[0m  [1m[34mSELECT COUNT(*) FROM "productos" WHERE "productos"."estado_publicacion" = 'activo' /*action='index',application='Ucdigital',controller='catalogo'*/[0m
+  ↳ app/controllers/catalogo_controller.rb:3:in 'CatalogoController#index'
+  [1m[36mJuego Count (99.2ms)[0m  [1m[34mSELECT COUNT(*) FROM "juegos" /*action='index',application='Ucdigital',controller='catalogo'*/[0m
+  ↳ app/controllers/catalogo_controller.rb:4:in 'CatalogoController#index'
+  [1m[36mProducto Pluck (1.1ms)[0m  [1m[34mSELECT DISTINCT "productos"."categoria" FROM "productos" WHERE "productos"."estado_publicacion" = 'activo' ORDER BY "productos"."categoria" ASC /*action='index',application='Ucdigital',controller='catalogo'*/[0m
+  ↳ app/controllers/catalogo_controller.rb:7:in 'CatalogoController#index'
+  [1m[36mRequisitoJuego Pluck (33.4ms)[0m  [1m[34mSELECT DISTINCT "requisitos_juegos"."preset" FROM "requisitos_juegos" ORDER BY "requisitos_juegos"."preset" ASC /*action='index',application='Ucdigital',controller='catalogo'*/[0m
+  ↳ app/controllers/catalogo_controller.rb:35:in 'CatalogoController#index'
+  [1m[36mRequisitoJuego Pluck (4.1ms)[0m  [1m[34mSELECT DISTINCT "requisitos_juegos"."resolucion" FROM "requisitos_juegos" ORDER BY "requisitos_juegos"."resolucion" ASC /*action='index',application='Ucdigital',controller='catalogo'*/[0m
+  ↳ app/controllers/catalogo_controller.rb:36:in 'CatalogoController#index'
+  Rendering layout layouts/application.html.erb
+  Rendering catalogo/index.html.erb within layouts/application
+  [1m[36mProducto Exists? (0.5ms)[0m  [1m[34mSELECT 1 AS one FROM "productos" WHERE "productos"."estado_publicacion" = 'activo' LIMIT 1 /*action='index',application='Ucdigital',controller='catalogo'*/[0m
+  ↳ app/views/catalogo/index.html.erb:90
+  [1m[36mProducto Load (1.6ms)[0m  [1m[34mSELECT "productos".* FROM "productos" WHERE "productos"."estado_publicacion" = 'activo' ORDER BY "productos"."created_at" DESC LIMIT 8 /*action='index',application='Ucdigital',controller='catalogo'*/[0m
+  ↳ app/views/catalogo/index.html.erb:92
+Started GET "/productos" for 127.0.0.1 at 2026-06-01 13:07:16 -0400
+  [1m[36mPersona Load (4.8ms)[0m  [1m[34mSELECT "personas".* FROM "personas" WHERE "personas"."id" = 3 /*action='index',application='Ucdigital',controller='catalogo'*/[0m
+  ↳ app/views/catalogo/index.html.erb:92
+  [1m[36mJuego Exists? (0.4ms)[0m  [1m[34mSELECT 1 AS one FROM "juegos" LIMIT 1 /*action='index',application='Ucdigital',controller='catalogo'*/[0m
+  ↳ app/views/catalogo/index.html.erb:108
+  [1m[36mJuego Load (0.5ms)[0m  [1m[34mSELECT "juegos".* FROM "juegos" ORDER BY "juegos"."created_at" DESC LIMIT 8 /*action='index',application='Ucdigital',controller='catalogo'*/[0m
+  ↳ app/views/catalogo/index.html.erb:110
+  Rendered catalogo/index.html.erb within layouts/application (Duration: 81.6ms | GC: 0.0ms)
+Processing by ProductosController#index as HTML
+  Rendered layout layouts/application.html.erb (Duration: 86.7ms | GC: 0.0ms)
+Completed 200 OK in 393ms (Views: 79.1ms | ActiveRecord: 250.6ms (10 queries, 0 cached) | GC: 0.0ms)
+
+
+  [1m[36mProducto Pluck (0.7ms)[0m  [1m[34mSELECT DISTINCT "productos"."categoria" FROM "productos" ORDER BY "productos"."categoria" ASC /*action='index',application='Ucdigital',controller='productos'*/[0m
+  ↳ app/controllers/productos_controller.rb:8:in 'ProductosController#index'
+  [1m[36mProducto Pluck (2.1ms)[0m  [1m[34mSELECT DISTINCT "productos"."estado_publicacion" FROM "productos" ORDER BY "productos"."estado_publicacion" ASC /*action='index',application='Ucdigital',controller='productos'*/[0m
+  ↳ app/controllers/productos_controller.rb:19:in 'ProductosController#index'
+  [1m[36mProducto Pluck (0.7ms)[0m  [1m[34mSELECT DISTINCT "productos"."condicion" FROM "productos" ORDER BY "productos"."condicion" ASC /*action='index',application='Ucdigital',controller='productos'*/[0m
+  ↳ app/controllers/productos_controller.rb:20:in 'ProductosController#index'
+  Rendering layout layouts/application.html.erb
+  Rendering productos/index.html.erb within layouts/application
+  [1m[36mProducto Load (1.1ms)[0m  [1m[34mSELECT "productos".* FROM "productos" WHERE "productos"."estado_publicacion" = 'activo' ORDER BY "productos"."created_at" DESC /*action='index',application='Ucdigital',controller='productos'*/[0m
+  ↳ app/views/productos/index.html.erb:69
+  [1m[36mPersona Load (2.3ms)[0m  [1m[34mSELECT "personas".* FROM "personas" WHERE "personas"."id" IN (3, 16, 15, 14, 13, 12, 11, 8, 7, 10, 9, 4, 1) /*action='index',application='Ucdigital',controller='productos'*/[0m
+  ↳ app/views/productos/index.html.erb:69
+  Rendered productos/index.html.erb within layouts/application (Duration: 18.2ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 18.9ms | GC: 0.0ms)
+Completed 200 OK in 28ms (Views: 16.2ms | ActiveRecord: 6.9ms (5 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/juegos" for 127.0.0.1 at 2026-06-01 13:07:16 -0400
+Processing by JuegosController#index as HTML
+  [1m[36mJuego Pluck (0.4ms)[0m  [1m[34mSELECT DISTINCT "juegos"."genero" FROM "juegos" ORDER BY "juegos"."genero" ASC /*action='index',application='Ucdigital',controller='juegos'*/[0m
+  ↳ app/controllers/juegos_controller.rb:8:in 'JuegosController#index'
+  Rendering layout layouts/application.html.erb
+  Rendering juegos/index.html.erb within layouts/application
+  [1m[36mJuego Load (0.4ms)[0m  [1m[34mSELECT "juegos".* FROM "juegos" ORDER BY "juegos"."nombre" ASC /*action='index',application='Ucdigital',controller='juegos'*/[0m
+  ↳ app/views/juegos/index.html.erb:33
+  Rendered juegos/index.html.erb within layouts/application (Duration: 2.7ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 3.4ms | GC: 0.0ms)
+Completed 200 OK in 6ms (Views: 3.5ms | ActiveRecord: 0.8ms (2 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/juegos/7" for 127.0.0.1 at 2026-06-01 13:07:22 -0400
+Processing by JuegosController#show as HTML
+  Parameters: {"id" => "7"}
+  [1m[36mJuego Load (2.6ms)[0m  [1m[34mSELECT "juegos".* FROM "juegos" WHERE "juegos"."id" = 7 LIMIT 1 /*action='show',application='Ucdigital',controller='juegos'*/[0m
+  ↳ app/controllers/juegos_controller.rb:32:in 'JuegosController#show'
+  Rendering layout layouts/application.html.erb
+  Rendering juegos/show.html.erb within layouts/application
+  [1m[36mRequisitoJuego Exists? (0.4ms)[0m  [1m[34mSELECT 1 AS one FROM "requisitos_juegos" WHERE "requisitos_juegos"."juego_id" = 7 LIMIT 1 /*action='show',application='Ucdigital',controller='juegos'*/[0m
+  ↳ app/views/juegos/show.html.erb:9
+  [1m[36mRequisitoJuego Load (1.0ms)[0m  [1m[34mSELECT "requisitos_juegos".* FROM "requisitos_juegos" WHERE "requisitos_juegos"."juego_id" = 7 ORDER BY "requisitos_juegos"."preset" ASC, "requisitos_juegos"."resolucion" ASC, "requisitos_juegos"."fps_objetivo" ASC /*action='show',application='Ucdigital',controller='juegos'*/[0m
+  ↳ app/views/juegos/show.html.erb:11
+  [1m[36mRecomendacion Exists? (2.8ms)[0m  [1m[34mSELECT 1 AS one FROM "recomendaciones" WHERE "recomendaciones"."juego_id" = 7 LIMIT 1 /*action='show',application='Ucdigital',controller='juegos'*/[0m
+  ↳ app/views/juegos/show.html.erb:30
+  [1m[36mRecomendacion Load (0.6ms)[0m  [1m[34mSELECT "recomendaciones".* FROM "recomendaciones" WHERE "recomendaciones"."juego_id" = 7 ORDER BY "recomendaciones"."updated_at" DESC /*action='show',application='Ucdigital',controller='juegos'*/[0m
+  ↳ app/views/juegos/show.html.erb:32
+  [1m[36mRecomendacionItem Load (5.4ms)[0m  [1m[34mSELECT "recomendacion_items".* FROM "recomendacion_items" WHERE "recomendacion_items"."recomendacion_id" IN (167, 166, 165, 106, 105, 104) /*action='show',application='Ucdigital',controller='juegos'*/[0m
+  ↳ app/views/juegos/show.html.erb:32
+  [1m[36mProducto Load (0.8ms)[0m  [1m[34mSELECT "productos".* FROM "productos" WHERE "productos"."id" IN (193, 194, 137, 282, 195, 173, 14, 283, 55, 99, 284, 240, 241, 274, 112, 44, 2, 27, 130) /*action='show',application='Ucdigital',controller='juegos'*/[0m
+  ↳ app/views/juegos/show.html.erb:32
+  [1m[36mImportacionSteam Exists? (1.7ms)[0m  [1m[34mSELECT 1 AS one FROM "importaciones_steam" WHERE "importaciones_steam"."juego_id" = 7 LIMIT 1 /*action='show',application='Ucdigital',controller='juegos'*/[0m
+  ↳ app/views/juegos/show.html.erb:64
+  Rendered juegos/show.html.erb within layouts/application (Duration: 36.2ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 37.8ms | GC: 0.0ms)
+Completed 200 OK in 74ms (Views: 23.8ms | ActiveRecord: 22.6ms (8 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/catalogo" for 127.0.0.1 at 2026-06-01 13:08:27 -0400
+Processing by CatalogoController#index as HTML
+  [1m[36mProducto Count (1.2ms)[0m  [1m[34mSELECT COUNT(*) FROM "productos" WHERE "productos"."estado_publicacion" = 'activo' /*action='index',application='Ucdigital',controller='catalogo'*/[0m
+  ↳ app/controllers/catalogo_controller.rb:3:in 'CatalogoController#index'
+  [1m[36mJuego Count (0.4ms)[0m  [1m[34mSELECT COUNT(*) FROM "juegos" /*action='index',application='Ucdigital',controller='catalogo'*/[0m
+  ↳ app/controllers/catalogo_controller.rb:4:in 'CatalogoController#index'
+  [1m[36mProducto Pluck (0.7ms)[0m  [1m[34mSELECT DISTINCT "productos"."categoria" FROM "productos" WHERE "productos"."estado_publicacion" = 'activo' ORDER BY "productos"."categoria" ASC /*action='index',application='Ucdigital',controller='catalogo'*/[0m
+  ↳ app/controllers/catalogo_controller.rb:7:in 'CatalogoController#index'
+  [1m[36mRequisitoJuego Pluck (11.8ms)[0m  [1m[34mSELECT DISTINCT "requisitos_juegos"."preset" FROM "requisitos_juegos" ORDER BY "requisitos_juegos"."preset" ASC /*action='index',application='Ucdigital',controller='catalogo'*/[0m
+  ↳ app/controllers/catalogo_controller.rb:35:in 'CatalogoController#index'
+  [1m[36mRequisitoJuego Pluck (1.1ms)[0m  [1m[34mSELECT DISTINCT "requisitos_juegos"."resolucion" FROM "requisitos_juegos" ORDER BY "requisitos_juegos"."resolucion" ASC /*action='index',application='Ucdigital',controller='catalogo'*/[0m
+  ↳ app/controllers/catalogo_controller.rb:36:in 'CatalogoController#index'
+  Rendering layout layouts/application.html.erb
+  Rendering catalogo/index.html.erb within layouts/application
+  [1m[36mProducto Exists? (0.6ms)[0m  [1m[34mSELECT 1 AS one FROM "productos" WHERE "productos"."estado_publicacion" = 'activo' LIMIT 1 /*action='index',application='Ucdigital',controller='catalogo'*/[0m
+  ↳ app/views/catalogo/index.html.erb:90
+  [1m[36mProducto Load (3.6ms)[0m  [1m[34mSELECT "productos".* FROM "productos" WHERE "productos"."estado_publicacion" = 'activo' ORDER BY "productos"."created_at" DESC LIMIT 8 /*action='index',application='Ucdigital',controller='catalogo'*/[0m
+  ↳ app/views/catalogo/index.html.erb:92
+  [1m[36mPersona Load (0.5ms)[0m  [1m[34mSELECT "personas".* FROM "personas" WHERE "personas"."id" = 3 /*action='index',application='Ucdigital',controller='catalogo'*/[0m
+  ↳ app/views/catalogo/index.html.erb:92
+  [1m[36mJuego Exists? (0.2ms)[0m  [1m[34mSELECT 1 AS one FROM "juegos" LIMIT 1 /*action='index',application='Ucdigital',controller='catalogo'*/[0m
+  ↳ app/views/catalogo/index.html.erb:108
+  [1m[36mJuego Load (0.2ms)[0m  [1m[34mSELECT "juegos".* FROM "juegos" ORDER BY "juegos"."created_at" DESC LIMIT 8 /*action='index',application='Ucdigital',controller='catalogo'*/[0m
+  ↳ app/views/catalogo/index.html.erb:110
+  Rendered catalogo/index.html.erb within layouts/application (Duration: 17.1ms | GC: 2.8ms)
+  Rendered layout layouts/application.html.erb (Duration: 18.2ms | GC: 2.8ms)
+Completed 200 OK in 62ms (Views: 20.0ms | ActiveRecord: 20.2ms (10 queries, 0 cached) | GC: 2.8ms)
+
+
+Started GET "/productos/285" for 127.0.0.1 at 2026-06-01 13:08:29 -0400
+Processing by ProductosController#show as HTML
+  Parameters: {"id" => "285"}
+  [1m[36mProducto Load (2.2ms)[0m  [1m[34mSELECT "productos".* FROM "productos" WHERE "productos"."id" = 285 LIMIT 1 /*action='show',application='Ucdigital',controller='productos'*/[0m
+  ↳ app/controllers/productos_controller.rb:101:in 'ProductosController#set_producto'
+  [1m[36mPersona Load (0.5ms)[0m  [1m[34mSELECT "personas".* FROM "personas" WHERE "personas"."id" = 3 /*action='show',application='Ucdigital',controller='productos'*/[0m
+  ↳ app/controllers/productos_controller.rb:101:in 'ProductosController#set_producto'
+  Rendering layout layouts/application.html.erb
+  Rendering productos/show.html.erb within layouts/application
+  [1m[36mActiveStorage::Attachment Load (5.4ms)[0m  [1m[34mSELECT "active_storage_attachments".* FROM "active_storage_attachments" WHERE "active_storage_attachments"."record_id" = 285 AND "active_storage_attachments"."record_type" = 'Producto' AND "active_storage_attachments"."name" = 'imagen' LIMIT 1 /*action='show',application='Ucdigital',controller='productos'*/[0m
+  ↳ app/views/productos/show.html.erb:4
+  [1m[36mRecomendacion Exists? (3.5ms)[0m  [1m[34mSELECT 1 AS one FROM "recomendaciones" INNER JOIN "recomendacion_items" ON "recomendacion_items"."recomendacion_id" = "recomendaciones"."id" WHERE "recomendacion_items"."producto_id" = 285 LIMIT 1 /*action='show',application='Ucdigital',controller='productos'*/[0m
+  ↳ app/views/productos/show.html.erb:39
+  [1m[36mRecomendacion Load (3.3ms)[0m  [1m[34mSELECT DISTINCT "recomendaciones".* FROM "recomendaciones" INNER JOIN "recomendacion_items" ON "recomendacion_items"."recomendacion_id" = "recomendaciones"."id" WHERE "recomendacion_items"."producto_id" = 285 ORDER BY "recomendaciones"."updated_at" DESC LIMIT 10 /*action='show',application='Ucdigital',controller='productos'*/[0m
+  ↳ app/views/productos/show.html.erb:41
+  [1m[36mJuego Load (0.5ms)[0m  [1m[34mSELECT "juegos".* FROM "juegos" WHERE "juegos"."id" IN (47, 43, 39, 37, 34, 32, 29, 23, 17, 11) /*action='show',application='Ucdigital',controller='productos'*/[0m
+  ↳ app/views/productos/show.html.erb:41
+  [1m[36mProducto Exists? (0.5ms)[0m  [1m[34mSELECT 1 AS one FROM "productos" WHERE "productos"."categoria" = 'Almacenamiento' AND "productos"."id" != 285 LIMIT 1 /*action='show',application='Ucdigital',controller='productos'*/[0m
+  ↳ app/views/productos/show.html.erb:57
+  [1m[36mProducto Load (0.4ms)[0m  [1m[34mSELECT "productos".* FROM "productos" WHERE "productos"."categoria" = 'Almacenamiento' AND "productos"."id" != 285 ORDER BY "productos"."rank" DESC, "productos"."created_at" DESC LIMIT 6 /*action='show',application='Ucdigital',controller='productos'*/[0m
+  ↳ app/views/productos/show.html.erb:59
+  [1m[36mResenaProducto Exists? (2.8ms)[0m  [1m[34mSELECT 1 AS one FROM "resenas_producto" WHERE "resenas_producto"."producto_id" = 285 LIMIT 1 /*action='show',application='Ucdigital',controller='productos'*/[0m
+  ↳ app/models/producto.rb:19:in 'Producto#promedio_calificacion'
+  [1m[36mResenaProducto Load (0.5ms)[0m  [1m[34mSELECT "resenas_producto".* FROM "resenas_producto" WHERE "resenas_producto"."producto_id" = 285 AND "resenas_producto"."aprobada" = TRUE /*action='show',application='Ucdigital',controller='productos'*/[0m
+  ↳ app/views/productos/show.html.erb:77
+  Rendered productos/show.html.erb within layouts/application (Duration: 82.1ms | GC: 4.1ms)
+  Rendered layout layouts/application.html.erb (Duration: 83.3ms | GC: 4.1ms)
+Completed 200 OK in 96ms (Views: 62.8ms | ActiveRecord: 24.5ms (10 queries, 0 cached) | GC: 4.1ms)
+
+
+Started GET "/juegos" for 127.0.0.1 at 2026-06-01 13:08:33 -0400
+Processing by JuegosController#index as HTML
+  [1m[36mJuego Pluck (0.9ms)[0m  [1m[34mSELECT DISTINCT "juegos"."genero" FROM "juegos" ORDER BY "juegos"."genero" ASC /*action='index',application='Ucdigital',controller='juegos'*/[0m
+  ↳ app/controllers/juegos_controller.rb:8:in 'JuegosController#index'
+  Rendering layout layouts/application.html.erb
+  Rendering juegos/index.html.erb within layouts/application
+  [1m[36mJuego Load (0.7ms)[0m  [1m[34mSELECT "juegos".* FROM "juegos" ORDER BY "juegos"."nombre" ASC /*action='index',application='Ucdigital',controller='juegos'*/[0m
+  ↳ app/views/juegos/index.html.erb:33
+  Rendered juegos/index.html.erb within layouts/application (Duration: 9.6ms | GC: 1.3ms)
+  Rendered layout layouts/application.html.erb (Duration: 12.5ms | GC: 1.3ms)
+Completed 200 OK in 20ms (Views: 12.8ms | ActiveRecord: 1.6ms (2 queries, 0 cached) | GC: 1.3ms)
+
+
+Started GET "/juegos/7" for 127.0.0.1 at 2026-06-01 13:11:33 -0400
+Processing by JuegosController#show as HTML
+  Parameters: {"id" => "7"}
+  [1m[36mJuego Load (23.2ms)[0m  [1m[34mSELECT "juegos".* FROM "juegos" WHERE "juegos"."id" = 7 LIMIT 1 /*action='show',application='Ucdigital',controller='juegos'*/[0m
+  ↳ app/controllers/juegos_controller.rb:32:in 'JuegosController#show'
+  Rendering layout layouts/application.html.erb
+  Rendering juegos/show.html.erb within layouts/application
+  [1m[36mRequisitoJuego Exists? (2.0ms)[0m  [1m[34mSELECT 1 AS one FROM "requisitos_juegos" WHERE "requisitos_juegos"."juego_id" = 7 LIMIT 1 /*action='show',application='Ucdigital',controller='juegos'*/[0m
+  ↳ app/views/juegos/show.html.erb:9
+  [1m[36mRequisitoJuego Load (1.4ms)[0m  [1m[34mSELECT "requisitos_juegos".* FROM "requisitos_juegos" WHERE "requisitos_juegos"."juego_id" = 7 ORDER BY "requisitos_juegos"."preset" ASC, "requisitos_juegos"."resolucion" ASC, "requisitos_juegos"."fps_objetivo" ASC /*action='show',application='Ucdigital',controller='juegos'*/[0m
+  ↳ app/views/juegos/show.html.erb:11
+  [1m[36mRecomendacion Exists? (0.3ms)[0m  [1m[34mSELECT 1 AS one FROM "recomendaciones" WHERE "recomendaciones"."juego_id" = 7 LIMIT 1 /*action='show',application='Ucdigital',controller='juegos'*/[0m
+  ↳ app/views/juegos/show.html.erb:30
+  [1m[36mRecomendacion Load (0.3ms)[0m  [1m[34mSELECT "recomendaciones".* FROM "recomendaciones" WHERE "recomendaciones"."juego_id" = 7 ORDER BY "recomendaciones"."updated_at" DESC /*action='show',application='Ucdigital',controller='juegos'*/[0m
+  ↳ app/views/juegos/show.html.erb:32
+  [1m[36mRecomendacionItem Load (0.7ms)[0m  [1m[34mSELECT "recomendacion_items".* FROM "recomendacion_items" WHERE "recomendacion_items"."recomendacion_id" IN (167, 166, 165, 106, 105, 104) /*action='show',application='Ucdigital',controller='juegos'*/[0m
+  ↳ app/views/juegos/show.html.erb:32
+  [1m[36mProducto Load (0.9ms)[0m  [1m[34mSELECT "productos".* FROM "productos" WHERE "productos"."id" IN (193, 194, 137, 282, 195, 173, 14, 283, 55, 99, 284, 240, 241, 274, 112, 44, 2, 27, 130) /*action='show',application='Ucdigital',controller='juegos'*/[0m
+  ↳ app/views/juegos/show.html.erb:32
+  [1m[36mImportacionSteam Exists? (0.2ms)[0m  [1m[34mSELECT 1 AS one FROM "importaciones_steam" WHERE "importaciones_steam"."juego_id" = 7 LIMIT 1 /*action='show',application='Ucdigital',controller='juegos'*/[0m
+  ↳ app/views/juegos/show.html.erb:64
+  Rendered juegos/show.html.erb within layouts/application (Duration: 23.8ms | GC: 0.3ms)
+  Rendered layout layouts/application.html.erb (Duration: 31.8ms | GC: 0.3ms)
+Completed 200 OK in 73ms (Views: 27.2ms | ActiveRecord: 29.0ms (8 queries, 0 cached) | GC: 0.3ms)
+
+
+Started GET "/productos/240" for 127.0.0.1 at 2026-06-01 13:11:48 -0400
+Processing by ProductosController#show as HTML
+  Parameters: {"id" => "240"}
+  [1m[36mProducto Load (3.5ms)[0m  [1m[34mSELECT "productos".* FROM "productos" WHERE "productos"."id" = 240 LIMIT 1 /*action='show',application='Ucdigital',controller='productos'*/[0m
+  ↳ app/controllers/productos_controller.rb:101:in 'ProductosController#set_producto'
+  [1m[36mPersona Load (0.9ms)[0m  [1m[34mSELECT "personas".* FROM "personas" WHERE "personas"."id" = 3 /*action='show',application='Ucdigital',controller='productos'*/[0m
+  ↳ app/controllers/productos_controller.rb:101:in 'ProductosController#set_producto'
+  Rendering layout layouts/application.html.erb
+  Rendering productos/show.html.erb within layouts/application
+  [1m[36mActiveStorage::Attachment Load (0.6ms)[0m  [1m[34mSELECT "active_storage_attachments".* FROM "active_storage_attachments" WHERE "active_storage_attachments"."record_id" = 240 AND "active_storage_attachments"."record_type" = 'Producto' AND "active_storage_attachments"."name" = 'imagen' LIMIT 1 /*action='show',application='Ucdigital',controller='productos'*/[0m
+  ↳ app/views/productos/show.html.erb:4
+  [1m[36mRecomendacion Exists? (1.8ms)[0m  [1m[34mSELECT 1 AS one FROM "recomendaciones" INNER JOIN "recomendacion_items" ON "recomendacion_items"."recomendacion_id" = "recomendaciones"."id" WHERE "recomendacion_items"."producto_id" = 240 LIMIT 1 /*action='show',application='Ucdigital',controller='productos'*/[0m
+  ↳ app/views/productos/show.html.erb:39
+  [1m[36mRecomendacion Load (0.5ms)[0m  [1m[34mSELECT DISTINCT "recomendaciones".* FROM "recomendaciones" INNER JOIN "recomendacion_items" ON "recomendacion_items"."recomendacion_id" = "recomendaciones"."id" WHERE "recomendacion_items"."producto_id" = 240 ORDER BY "recomendaciones"."updated_at" DESC LIMIT 10 /*action='show',application='Ucdigital',controller='productos'*/[0m
+  ↳ app/views/productos/show.html.erb:41
+  [1m[36mJuego Load (0.3ms)[0m  [1m[34mSELECT "juegos".* FROM "juegos" WHERE "juegos"."id" = 7 /*action='show',application='Ucdigital',controller='productos'*/[0m
+  ↳ app/views/productos/show.html.erb:41
+  [1m[36mProducto Exists? (0.2ms)[0m  [1m[34mSELECT 1 AS one FROM "productos" WHERE "productos"."categoria" = 'CPU' AND "productos"."id" != 240 LIMIT 1 /*action='show',application='Ucdigital',controller='productos'*/[0m
+  ↳ app/views/productos/show.html.erb:57
+  [1m[36mProducto Load (0.8ms)[0m  [1m[34mSELECT "productos".* FROM "productos" WHERE "productos"."categoria" = 'CPU' AND "productos"."id" != 240 ORDER BY "productos"."rank" DESC, "productos"."created_at" DESC LIMIT 6 /*action='show',application='Ucdigital',controller='productos'*/[0m
+  ↳ app/views/productos/show.html.erb:59
+  [1m[36mResenaProducto Exists? (0.2ms)[0m  [1m[34mSELECT 1 AS one FROM "resenas_producto" WHERE "resenas_producto"."producto_id" = 240 LIMIT 1 /*action='show',application='Ucdigital',controller='productos'*/[0m
+  ↳ app/models/producto.rb:19:in 'Producto#promedio_calificacion'
+  [1m[36mResenaProducto Load (0.2ms)[0m  [1m[34mSELECT "resenas_producto".* FROM "resenas_producto" WHERE "resenas_producto"."producto_id" = 240 AND "resenas_producto"."aprobada" = TRUE /*action='show',application='Ucdigital',controller='productos'*/[0m
+  ↳ app/views/productos/show.html.erb:77
+  Rendered productos/show.html.erb within layouts/application (Duration: 18.5ms | GC: 0.8ms)
+  Rendered layout layouts/application.html.erb (Duration: 20.2ms | GC: 0.8ms)
+Completed 200 OK in 54ms (Views: 16.4ms | ActiveRecord: 8.9ms (10 queries, 0 cached) | GC: 3.0ms)
+
+
+Started GET "/productos/194" for 127.0.0.1 at 2026-06-01 13:11:59 -0400
+Processing by ProductosController#show as HTML
+  Parameters: {"id" => "194"}
+  [1m[36mProducto Load (0.6ms)[0m  [1m[34mSELECT "productos".* FROM "productos" WHERE "productos"."id" = 194 LIMIT 1 /*action='show',application='Ucdigital',controller='productos'*/[0m
+  ↳ app/controllers/productos_controller.rb:101:in 'ProductosController#set_producto'
+  [1m[36mPersona Load (0.5ms)[0m  [1m[34mSELECT "personas".* FROM "personas" WHERE "personas"."id" = 3 /*action='show',application='Ucdigital',controller='productos'*/[0m
+  ↳ app/controllers/productos_controller.rb:101:in 'ProductosController#set_producto'
+  Rendering layout layouts/application.html.erb
+  Rendering productos/show.html.erb within layouts/application
+  [1m[36mActiveStorage::Attachment Load (0.5ms)[0m  [1m[34mSELECT "active_storage_attachments".* FROM "active_storage_attachments" WHERE "active_storage_attachments"."record_id" = 194 AND "active_storage_attachments"."record_type" = 'Producto' AND "active_storage_attachments"."name" = 'imagen' LIMIT 1 /*action='show',application='Ucdigital',controller='productos'*/[0m
+  ↳ app/views/productos/show.html.erb:4
+  [1m[36mRecomendacion Exists? (1.1ms)[0m  [1m[34mSELECT 1 AS one FROM "recomendaciones" INNER JOIN "recomendacion_items" ON "recomendacion_items"."recomendacion_id" = "recomendaciones"."id" WHERE "recomendacion_items"."producto_id" = 194 LIMIT 1 /*action='show',application='Ucdigital',controller='productos'*/[0m
+  ↳ app/views/productos/show.html.erb:39
+  [1m[36mRecomendacion Load (2.2ms)[0m  [1m[34mSELECT DISTINCT "recomendaciones".* FROM "recomendaciones" INNER JOIN "recomendacion_items" ON "recomendacion_items"."recomendacion_id" = "recomendaciones"."id" WHERE "recomendacion_items"."producto_id" = 194 ORDER BY "recomendaciones"."updated_at" DESC LIMIT 10 /*action='show',application='Ucdigital',controller='productos'*/[0m
+  ↳ app/views/productos/show.html.erb:41
+  [1m[36mJuego Load (0.6ms)[0m  [1m[34mSELECT "juegos".* FROM "juegos" WHERE "juegos"."id" IN (45, 40, 39, 38, 32, 31, 29, 15, 11, 8) /*action='show',application='Ucdigital',controller='productos'*/[0m
+  ↳ app/views/productos/show.html.erb:41
+  [1m[36mProducto Exists? (0.4ms)[0m  [1m[34mSELECT 1 AS one FROM "productos" WHERE "productos"."categoria" = 'GPU' AND "productos"."id" != 194 LIMIT 1 /*action='show',application='Ucdigital',controller='productos'*/[0m
+  ↳ app/views/productos/show.html.erb:57
+  [1m[36mProducto Load (0.9ms)[0m  [1m[34mSELECT "productos".* FROM "productos" WHERE "productos"."categoria" = 'GPU' AND "productos"."id" != 194 ORDER BY "productos"."rank" DESC, "productos"."created_at" DESC LIMIT 6 /*action='show',application='Ucdigital',controller='productos'*/[0m
+  ↳ app/views/productos/show.html.erb:59
+  [1m[36mResenaProducto Exists? (0.6ms)[0m  [1m[34mSELECT 1 AS one FROM "resenas_producto" WHERE "resenas_producto"."producto_id" = 194 LIMIT 1 /*action='show',application='Ucdigital',controller='productos'*/[0m
+  ↳ app/models/producto.rb:19:in 'Producto#promedio_calificacion'
+  [1m[36mResenaProducto Load (0.4ms)[0m  [1m[34mSELECT "resenas_producto".* FROM "resenas_producto" WHERE "resenas_producto"."producto_id" = 194 AND "resenas_producto"."aprobada" = TRUE /*action='show',application='Ucdigital',controller='productos'*/[0m
+  ↳ app/views/productos/show.html.erb:77
+  Rendered productos/show.html.erb within layouts/application (Duration: 27.4ms | GC: 1.4ms)
+  Rendered layout layouts/application.html.erb (Duration: 29.8ms | GC: 1.4ms)
+Completed 200 OK in 39ms (Views: 24.0ms | ActiveRecord: 7.7ms (10 queries, 0 cached) | GC: 2.4ms)
+
+
+Started GET "/productos/137" for 127.0.0.1 at 2026-06-01 13:12:03 -0400
+Processing by ProductosController#show as HTML
+  Parameters: {"id" => "137"}
+  [1m[36mProducto Load (0.6ms)[0m  [1m[34mSELECT "productos".* FROM "productos" WHERE "productos"."id" = 137 LIMIT 1 /*action='show',application='Ucdigital',controller='productos'*/[0m
+  ↳ app/controllers/productos_controller.rb:101:in 'ProductosController#set_producto'
+  [1m[36mPersona Load (0.3ms)[0m  [1m[34mSELECT "personas".* FROM "personas" WHERE "personas"."id" = 14 /*action='show',application='Ucdigital',controller='productos'*/[0m
+  ↳ app/controllers/productos_controller.rb:101:in 'ProductosController#set_producto'
+  Rendering layout layouts/application.html.erb
+  Rendering productos/show.html.erb within layouts/application
+  [1m[36mActiveStorage::Attachment Load (1.0ms)[0m  [1m[34mSELECT "active_storage_attachments".* FROM "active_storage_attachments" WHERE "active_storage_attachments"."record_id" = 137 AND "active_storage_attachments"."record_type" = 'Producto' AND "active_storage_attachments"."name" = 'imagen' LIMIT 1 /*action='show',application='Ucdigital',controller='productos'*/[0m
+  ↳ app/views/productos/show.html.erb:4
+  [1m[36mRecomendacion Exists? (0.8ms)[0m  [1m[34mSELECT 1 AS one FROM "recomendaciones" INNER JOIN "recomendacion_items" ON "recomendacion_items"."recomendacion_id" = "recomendaciones"."id" WHERE "recomendacion_items"."producto_id" = 137 LIMIT 1 /*action='show',application='Ucdigital',controller='productos'*/[0m
+  ↳ app/views/productos/show.html.erb:39
+  [1m[36mRecomendacion Load (1.9ms)[0m  [1m[34mSELECT DISTINCT "recomendaciones".* FROM "recomendaciones" INNER JOIN "recomendacion_items" ON "recomendacion_items"."recomendacion_id" = "recomendaciones"."id" WHERE "recomendacion_items"."producto_id" = 137 ORDER BY "recomendaciones"."updated_at" DESC LIMIT 10 /*action='show',application='Ucdigital',controller='productos'*/[0m
+  ↳ app/views/productos/show.html.erb:41
+  [1m[36mJuego Load (0.7ms)[0m  [1m[34mSELECT "juegos".* FROM "juegos" WHERE "juegos"."id" IN (49, 48, 47, 46, 45, 44) /*action='show',application='Ucdigital',controller='productos'*/[0m
+  ↳ app/views/productos/show.html.erb:41
+  [1m[36mProducto Exists? (0.4ms)[0m  [1m[34mSELECT 1 AS one FROM "productos" WHERE "productos"."categoria" = 'RAM' AND "productos"."id" != 137 LIMIT 1 /*action='show',application='Ucdigital',controller='productos'*/[0m
+  ↳ app/views/productos/show.html.erb:57
+  [1m[36mProducto Load (0.5ms)[0m  [1m[34mSELECT "productos".* FROM "productos" WHERE "productos"."categoria" = 'RAM' AND "productos"."id" != 137 ORDER BY "productos"."rank" DESC, "productos"."created_at" DESC LIMIT 6 /*action='show',application='Ucdigital',controller='productos'*/[0m
+  ↳ app/views/productos/show.html.erb:59
+  [1m[36mResenaProducto Exists? (0.5ms)[0m  [1m[34mSELECT 1 AS one FROM "resenas_producto" WHERE "resenas_producto"."producto_id" = 137 LIMIT 1 /*action='show',application='Ucdigital',controller='productos'*/[0m
+  ↳ app/models/producto.rb:19:in 'Producto#promedio_calificacion'
+  [1m[36mResenaProducto Load (0.2ms)[0m  [1m[34mSELECT "resenas_producto".* FROM "resenas_producto" WHERE "resenas_producto"."producto_id" = 137 AND "resenas_producto"."aprobada" = TRUE /*action='show',application='Ucdigital',controller='productos'*/[0m
+  ↳ app/views/productos/show.html.erb:77
+  Rendered productos/show.html.erb within layouts/application (Duration: 25.7ms | GC: 3.4ms)
+  Rendered layout layouts/application.html.erb (Duration: 29.0ms | GC: 4.6ms)
+Completed 200 OK in 40ms (Views: 23.8ms | ActiveRecord: 6.8ms (10 queries, 0 cached) | GC: 6.8ms)
+
+
+Started GET "/productos/137" for 127.0.0.1 at 2026-06-01 13:12:08 -0400
+Processing by ProductosController#show as HTML
+  Parameters: {"id" => "137"}
+  [1m[36mProducto Load (1.0ms)[0m  [1m[34mSELECT "productos".* FROM "productos" WHERE "productos"."id" = 137 LIMIT 1 /*action='show',application='Ucdigital',controller='productos'*/[0m
+  ↳ app/controllers/productos_controller.rb:101:in 'ProductosController#set_producto'
+  [1m[36mPersona Load (0.6ms)[0m  [1m[34mSELECT "personas".* FROM "personas" WHERE "personas"."id" = 14 /*action='show',application='Ucdigital',controller='productos'*/[0m
+  ↳ app/controllers/productos_controller.rb:101:in 'ProductosController#set_producto'
+  Rendering layout layouts/application.html.erb
+  Rendering productos/show.html.erb within layouts/application
+  [1m[36mActiveStorage::Attachment Load (0.5ms)[0m  [1m[34mSELECT "active_storage_attachments".* FROM "active_storage_attachments" WHERE "active_storage_attachments"."record_id" = 137 AND "active_storage_attachments"."record_type" = 'Producto' AND "active_storage_attachments"."name" = 'imagen' LIMIT 1 /*action='show',application='Ucdigital',controller='productos'*/[0m
+  ↳ app/views/productos/show.html.erb:4
+  [1m[36mRecomendacion Exists? (5.5ms)[0m  [1m[34mSELECT 1 AS one FROM "recomendaciones" INNER JOIN "recomendacion_items" ON "recomendacion_items"."recomendacion_id" = "recomendaciones"."id" WHERE "recomendacion_items"."producto_id" = 137 LIMIT 1 /*action='show',application='Ucdigital',controller='productos'*/[0m
+  ↳ app/views/productos/show.html.erb:39
+  [1m[36mRecomendacion Load (0.9ms)[0m  [1m[34mSELECT DISTINCT "recomendaciones".* FROM "recomendaciones" INNER JOIN "recomendacion_items" ON "recomendacion_items"."recomendacion_id" = "recomendaciones"."id" WHERE "recomendacion_items"."producto_id" = 137 ORDER BY "recomendaciones"."updated_at" DESC LIMIT 10 /*action='show',application='Ucdigital',controller='productos'*/[0m
+  ↳ app/views/productos/show.html.erb:41
+  [1m[36mJuego Load (0.4ms)[0m  [1m[34mSELECT "juegos".* FROM "juegos" WHERE "juegos"."id" IN (49, 48, 47, 46, 45, 44) /*action='show',application='Ucdigital',controller='productos'*/[0m
+  ↳ app/views/productos/show.html.erb:41
+  [1m[36mProducto Exists? (0.4ms)[0m  [1m[34mSELECT 1 AS one FROM "productos" WHERE "productos"."categoria" = 'RAM' AND "productos"."id" != 137 LIMIT 1 /*action='show',application='Ucdigital',controller='productos'*/[0m
+  ↳ app/views/productos/show.html.erb:57
+  [1m[36mProducto Load (0.4ms)[0m  [1m[34mSELECT "productos".* FROM "productos" WHERE "productos"."categoria" = 'RAM' AND "productos"."id" != 137 ORDER BY "productos"."rank" DESC, "productos"."created_at" DESC LIMIT 6 /*action='show',application='Ucdigital',controller='productos'*/[0m
+  ↳ app/views/productos/show.html.erb:59
+  [1m[36mResenaProducto Exists? (0.3ms)[0m  [1m[34mSELECT 1 AS one FROM "resenas_producto" WHERE "resenas_producto"."producto_id" = 137 LIMIT 1 /*action='show',application='Ucdigital',controller='productos'*/[0m
+  ↳ app/models/producto.rb:19:in 'Producto#promedio_calificacion'
+  [1m[36mResenaProducto Load (0.3ms)[0m  [1m[34mSELECT "resenas_producto".* FROM "resenas_producto" WHERE "resenas_producto"."producto_id" = 137 AND "resenas_producto"."aprobada" = TRUE /*action='show',application='Ucdigital',controller='productos'*/[0m
+  ↳ app/views/productos/show.html.erb:77
+  Rendered productos/show.html.erb within layouts/application (Duration: 36.7ms | GC: 1.8ms)
+  Rendered layout layouts/application.html.erb (Duration: 38.7ms | GC: 1.8ms)
+Completed 200 OK in 50ms (Views: 30.8ms | ActiveRecord: 10.1ms (10 queries, 0 cached) | GC: 3.0ms)
+
+
+Started GET "/juegos/7" for 127.0.0.1 at 2026-06-01 13:22:30 -0400
+Processing by JuegosController#show as HTML
+  Parameters: {"id" => "7"}
+  [1m[36mJuego Load (61.6ms)[0m  [1m[34mSELECT "juegos".* FROM "juegos" WHERE "juegos"."id" = 7 LIMIT 1 /*action='show',application='Ucdigital',controller='juegos'*/[0m
+  ↳ app/controllers/juegos_controller.rb:35:in 'JuegosController#show'
+  [1m[36mImportacionSteam Load (4.1ms)[0m  [1m[34mSELECT "importaciones_steam".* FROM "importaciones_steam" WHERE "importaciones_steam"."juego_id" = 7 AND NOT (("importaciones_steam"."raw_payload" = '' OR "importaciones_steam"."raw_payload" IS NULL)) ORDER BY "importaciones_steam"."updated_at" DESC LIMIT 1 /*action='show',application='Ucdigital',controller='juegos'*/[0m
+  ↳ app/models/juego.rb:9:in 'Juego#ultima_importacion_steam'
+  Rendering layout layouts/application.html.erb
+  Rendering juegos/show.html.erb within layouts/application
+  [1m[36mRequisitoJuego Exists? (1.3ms)[0m  [1m[34mSELECT 1 AS one FROM "requisitos_juegos" WHERE "requisitos_juegos"."juego_id" = 7 LIMIT 1 /*action='show',application='Ucdigital',controller='juegos'*/[0m
+  ↳ app/views/juegos/show.html.erb:9
+  [1m[36mRequisitoJuego Load (1.7ms)[0m  [1m[34mSELECT "requisitos_juegos".* FROM "requisitos_juegos" WHERE "requisitos_juegos"."juego_id" = 7 ORDER BY "requisitos_juegos"."preset" ASC, "requisitos_juegos"."resolucion" ASC, "requisitos_juegos"."fps_objetivo" ASC /*action='show',application='Ucdigital',controller='juegos'*/[0m
+  ↳ app/views/juegos/show.html.erb:11
+  [1m[36mRecomendacion Exists? (5.3ms)[0m  [1m[34mSELECT 1 AS one FROM "recomendaciones" WHERE "recomendaciones"."juego_id" = 7 LIMIT 1 /*action='show',application='Ucdigital',controller='juegos'*/[0m
+  ↳ app/views/juegos/show.html.erb:30
+  [1m[36mRecomendacion Load (0.4ms)[0m  [1m[34mSELECT "recomendaciones".* FROM "recomendaciones" WHERE "recomendaciones"."juego_id" = 7 ORDER BY "recomendaciones"."updated_at" DESC /*action='show',application='Ucdigital',controller='juegos'*/[0m
+  ↳ app/views/juegos/show.html.erb:32
+  [1m[36mRecomendacionItem Load (2.2ms)[0m  [1m[34mSELECT "recomendacion_items".* FROM "recomendacion_items" WHERE "recomendacion_items"."recomendacion_id" IN (167, 166, 165, 106, 105, 104) /*action='show',application='Ucdigital',controller='juegos'*/[0m
+  ↳ app/views/juegos/show.html.erb:32
+  [1m[36mProducto Load (2.6ms)[0m  [1m[34mSELECT "productos".* FROM "productos" WHERE "productos"."id" IN (193, 194, 137, 282, 195, 173, 14, 283, 55, 99, 284, 240, 241, 274, 112, 44, 2, 27, 130) /*action='show',application='Ucdigital',controller='juegos'*/[0m
+  ↳ app/views/juegos/show.html.erb:32
+  [1m[36mImportacionSteam Exists? (0.4ms)[0m  [1m[34mSELECT 1 AS one FROM "importaciones_steam" WHERE "importaciones_steam"."juego_id" = 7 LIMIT 1 /*action='show',application='Ucdigital',controller='juegos'*/[0m
+  ↳ app/views/juegos/show.html.erb:64
+  Rendered juegos/show.html.erb within layouts/application (Duration: 36.4ms | GC: 1.1ms)
+  Rendered layout layouts/application.html.erb (Duration: 41.6ms | GC: 1.5ms)
+Completed 200 OK in 124ms (Views: 29.3ms | ActiveRecord: 103.6ms (9 queries, 0 cached) | GC: 3.2ms)
+
+
+  [1m[35m (0.8ms)[0m  [1m[34mSELECT pg_try_advisory_lock(5585909562010241625) /*application='Ucdigital'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (1.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='Ucdigital'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (6.7ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='Ucdigital'*/[0m
+Migrating to AddSteamAccountToPersonasAndImportaciones (20260601000000)
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*application='Ucdigital'*/[0m
+  [1m[35m (21.7ms)[0m  [1m[35mALTER TABLE "personas" ADD "steam_account_id" character varying /*application='Ucdigital'*/[0m
+  [1m[35m (6.7ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_personas_on_steam_account_id" ON "personas" ("steam_account_id") WHERE steam_account_id IS NOT NULL /*application='Ucdigital'*/[0m
+  [1m[35m (0.6ms)[0m  [1m[35mALTER TABLE "importaciones_steam" ADD "persona_id" bigint /*application='Ucdigital'*/[0m
+  [1m[35m (15.5ms)[0m  [1m[35mALTER TABLE "importaciones_steam" ADD CONSTRAINT "fk_rails_f2e43b6e7b"
+FOREIGN KEY ("persona_id")
+  REFERENCES "personas" ("id")
+ /*application='Ucdigital'*/[0m
+  [1m[35m (2.0ms)[0m  [1m[35mCREATE INDEX "index_importaciones_steam_on_persona_id" ON "importaciones_steam" ("persona_id") /*application='Ucdigital'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.4ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20260601000000') RETURNING "version" /*application='Ucdigital'*/[0m
+  [1m[36mTRANSACTION (4.8ms)[0m  [1m[35mCOMMIT /*application='Ucdigital'*/[0m
+  [1m[35m (0.2ms)[0m  [1m[34mSELECT pg_advisory_unlock(5585909562010241625) /*application='Ucdigital'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.2ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='Ucdigital'*/[0m
+  [1m[35mSQL (0.1ms)[0m  [1m[35mSET search_path TO public /*application='Ucdigital'*/[0m
+  [1m[35mSQL (0.1ms)[0m  [1m[35mSET search_path TO "$user", public /*application='Ucdigital'*/[0m
+  [1m[35mSQL (0.1ms)[0m  [1m[35mSET search_path TO public /*application='Ucdigital'*/[0m
+  [1m[35mSQL (0.1ms)[0m  [1m[35mSET search_path TO "$user", public /*application='Ucdigital'*/[0m
+Started GET "/juegos/7" for 127.0.0.1 at 2026-06-01 13:25:47 -0400
+  [1m[36mActiveRecord::SchemaMigration Load (1.5ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='Ucdigital'*/[0m
+Processing by JuegosController#show as HTML
+  Parameters: {"id" => "7"}
+  [1m[36mJuego Load (1.6ms)[0m  [1m[34mSELECT "juegos".* FROM "juegos" WHERE "juegos"."id" = 7 LIMIT 1 /*action='show',application='Ucdigital',controller='juegos'*/[0m
+  ↳ app/controllers/juegos_controller.rb:35:in 'JuegosController#show'
+  [1m[36mImportacionSteam Load (0.9ms)[0m  [1m[34mSELECT "importaciones_steam".* FROM "importaciones_steam" WHERE "importaciones_steam"."juego_id" = 7 AND NOT (("importaciones_steam"."raw_payload" = '' OR "importaciones_steam"."raw_payload" IS NULL)) ORDER BY "importaciones_steam"."updated_at" DESC LIMIT 1 /*action='show',application='Ucdigital',controller='juegos'*/[0m
+  ↳ app/models/juego.rb:9:in 'Juego#ultima_importacion_steam'
+  Rendering layout layouts/application.html.erb
+  Rendering juegos/show.html.erb within layouts/application
+  [1m[36mRequisitoJuego Exists? (0.5ms)[0m  [1m[34mSELECT 1 AS one FROM "requisitos_juegos" WHERE "requisitos_juegos"."juego_id" = 7 LIMIT 1 /*action='show',application='Ucdigital',controller='juegos'*/[0m
+  ↳ app/views/juegos/show.html.erb:9
+  [1m[36mRequisitoJuego Load (0.4ms)[0m  [1m[34mSELECT "requisitos_juegos".* FROM "requisitos_juegos" WHERE "requisitos_juegos"."juego_id" = 7 ORDER BY "requisitos_juegos"."preset" ASC, "requisitos_juegos"."resolucion" ASC, "requisitos_juegos"."fps_objetivo" ASC /*action='show',application='Ucdigital',controller='juegos'*/[0m
+  ↳ app/views/juegos/show.html.erb:11
+  [1m[36mRecomendacion Exists? (0.2ms)[0m  [1m[34mSELECT 1 AS one FROM "recomendaciones" WHERE "recomendaciones"."juego_id" = 7 LIMIT 1 /*action='show',application='Ucdigital',controller='juegos'*/[0m
+  ↳ app/views/juegos/show.html.erb:42
+  [1m[36mRecomendacion Load (0.3ms)[0m  [1m[34mSELECT "recomendaciones".* FROM "recomendaciones" WHERE "recomendaciones"."juego_id" = 7 ORDER BY "recomendaciones"."updated_at" DESC /*action='show',application='Ucdigital',controller='juegos'*/[0m
+  ↳ app/views/juegos/show.html.erb:44
+  [1m[36mRecomendacionItem Load (0.3ms)[0m  [1m[34mSELECT "recomendacion_items".* FROM "recomendacion_items" WHERE "recomendacion_items"."recomendacion_id" IN (167, 166, 165, 106, 105, 104) /*action='show',application='Ucdigital',controller='juegos'*/[0m
+  ↳ app/views/juegos/show.html.erb:44
+  [1m[36mProducto Load (0.5ms)[0m  [1m[34mSELECT "productos".* FROM "productos" WHERE "productos"."id" IN (193, 194, 137, 282, 195, 173, 14, 283, 55, 99, 284, 240, 241, 274, 112, 44, 2, 27, 130) /*action='show',application='Ucdigital',controller='juegos'*/[0m
+  ↳ app/views/juegos/show.html.erb:44
+  [1m[36mImportacionSteam Exists? (1.4ms)[0m  [1m[34mSELECT 1 AS one FROM "importaciones_steam" WHERE "importaciones_steam"."juego_id" = 7 LIMIT 1 /*action='show',application='Ucdigital',controller='juegos'*/[0m
+  ↳ app/views/juegos/show.html.erb:76
+  Rendered juegos/show.html.erb within layouts/application (Duration: 32.9ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 37.2ms | GC: 0.0ms)
+Completed 200 OK in 70ms (Views: 28.5ms | ActiveRecord: 27.5ms (9 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/catalogo" for 127.0.0.1 at 2026-06-01 13:25:52 -0400
+Processing by CatalogoController#index as HTML
+  [1m[36mProducto Count (2.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "productos" WHERE "productos"."estado_publicacion" = 'activo' /*action='index',application='Ucdigital',controller='catalogo'*/[0m
+  ↳ app/controllers/catalogo_controller.rb:3:in 'CatalogoController#index'
+  [1m[36mJuego Count (1.8ms)[0m  [1m[34mSELECT COUNT(*) FROM "juegos" /*action='index',application='Ucdigital',controller='catalogo'*/[0m
+  ↳ app/controllers/catalogo_controller.rb:4:in 'CatalogoController#index'
+  [1m[36mProducto Pluck (0.9ms)[0m  [1m[34mSELECT DISTINCT "productos"."categoria" FROM "productos" WHERE "productos"."estado_publicacion" = 'activo' ORDER BY "productos"."categoria" ASC /*action='index',application='Ucdigital',controller='catalogo'*/[0m
+  ↳ app/controllers/catalogo_controller.rb:7:in 'CatalogoController#index'
+  [1m[36mRequisitoJuego Pluck (0.5ms)[0m  [1m[34mSELECT DISTINCT "requisitos_juegos"."preset" FROM "requisitos_juegos" ORDER BY "requisitos_juegos"."preset" ASC /*action='index',application='Ucdigital',controller='catalogo'*/[0m
+  ↳ app/controllers/catalogo_controller.rb:35:in 'CatalogoController#index'
+  [1m[36mRequisitoJuego Pluck (0.3ms)[0m  [1m[34mSELECT DISTINCT "requisitos_juegos"."resolucion" FROM "requisitos_juegos" ORDER BY "requisitos_juegos"."resolucion" ASC /*action='index',application='Ucdigital',controller='catalogo'*/[0m
+  ↳ app/controllers/catalogo_controller.rb:36:in 'CatalogoController#index'
+  Rendering layout layouts/application.html.erb
+  Rendering catalogo/index.html.erb within layouts/application
+  [1m[36mProducto Exists? (0.4ms)[0m  [1m[34mSELECT 1 AS one FROM "productos" WHERE "productos"."estado_publicacion" = 'activo' LIMIT 1 /*action='index',application='Ucdigital',controller='catalogo'*/[0m
+  ↳ app/views/catalogo/index.html.erb:109
+  [1m[36mProducto Load (0.5ms)[0m  [1m[34mSELECT "productos".* FROM "productos" WHERE "productos"."estado_publicacion" = 'activo' ORDER BY "productos"."created_at" DESC LIMIT 8 /*action='index',application='Ucdigital',controller='catalogo'*/[0m
+  ↳ app/views/catalogo/index.html.erb:111
+  [1m[36mPersona Load (1.4ms)[0m  [1m[34mSELECT "personas".* FROM "personas" WHERE "personas"."id" = 3 /*action='index',application='Ucdigital',controller='catalogo'*/[0m
+  ↳ app/views/catalogo/index.html.erb:111
+  [1m[36mJuego Exists? (0.4ms)[0m  [1m[34mSELECT 1 AS one FROM "juegos" LIMIT 1 /*action='index',application='Ucdigital',controller='catalogo'*/[0m
+  ↳ app/views/catalogo/index.html.erb:127
+  [1m[36mJuego Load (0.2ms)[0m  [1m[34mSELECT "juegos".* FROM "juegos" ORDER BY "juegos"."created_at" DESC LIMIT 8 /*action='index',application='Ucdigital',controller='catalogo'*/[0m
+  ↳ app/views/catalogo/index.html.erb:129
+  Rendered catalogo/index.html.erb within layouts/application (Duration: 17.5ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 18.2ms | GC: 0.0ms)
+Completed 200 OK in 36ms (Views: 16.5ms | ActiveRecord: 8.4ms (10 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/productos" for 127.0.0.1 at 2026-06-01 13:25:53 -0400
+Processing by ProductosController#index as HTML
+  [1m[36mProducto Pluck (0.6ms)[0m  [1m[34mSELECT DISTINCT "productos"."categoria" FROM "productos" ORDER BY "productos"."categoria" ASC /*action='index',application='Ucdigital',controller='productos'*/[0m
+  ↳ app/controllers/productos_controller.rb:8:in 'ProductosController#index'
+  [1m[36mProducto Pluck (0.4ms)[0m  [1m[34mSELECT DISTINCT "productos"."estado_publicacion" FROM "productos" ORDER BY "productos"."estado_publicacion" ASC /*action='index',application='Ucdigital',controller='productos'*/[0m
+  ↳ app/controllers/productos_controller.rb:19:in 'ProductosController#index'
+  [1m[36mProducto Pluck (0.5ms)[0m  [1m[34mSELECT DISTINCT "productos"."condicion" FROM "productos" ORDER BY "productos"."condicion" ASC /*action='index',application='Ucdigital',controller='productos'*/[0m
+  ↳ app/controllers/productos_controller.rb:20:in 'ProductosController#index'
+  Rendering layout layouts/application.html.erb
+  Rendering productos/index.html.erb within layouts/application
+  [1m[36mProducto Load (1.4ms)[0m  [1m[34mSELECT "productos".* FROM "productos" WHERE "productos"."estado_publicacion" = 'activo' ORDER BY "productos"."created_at" DESC /*action='index',application='Ucdigital',controller='productos'*/[0m
+  ↳ app/views/productos/index.html.erb:69
+  [1m[36mPersona Load (0.9ms)[0m  [1m[34mSELECT "personas".* FROM "personas" WHERE "personas"."id" IN (3, 16, 15, 14, 13, 12, 11, 8, 7, 10, 9, 4, 1) /*action='index',application='Ucdigital',controller='productos'*/[0m
+  ↳ app/views/productos/index.html.erb:69
+  Rendered productos/index.html.erb within layouts/application (Duration: 20.2ms | GC: 2.1ms)
+  Rendered layout layouts/application.html.erb (Duration: 21.0ms | GC: 2.1ms)
+Completed 200 OK in 54ms (Views: 19.5ms | ActiveRecord: 3.8ms (5 queries, 0 cached) | GC: 23.3ms)
+
+
+Started GET "/juegos" for 127.0.0.1 at 2026-06-01 13:25:54 -0400
+Processing by JuegosController#index as HTML
+  [1m[36mJuego Pluck (0.7ms)[0m  [1m[34mSELECT DISTINCT "juegos"."genero" FROM "juegos" ORDER BY "juegos"."genero" ASC /*action='index',application='Ucdigital',controller='juegos'*/[0m
+  ↳ app/controllers/juegos_controller.rb:10:in 'JuegosController#index'
+  Rendering layout layouts/application.html.erb
+  Rendering juegos/index.html.erb within layouts/application
+  [1m[36mJuego Load (2.0ms)[0m  [1m[34mSELECT "juegos".* FROM "juegos" ORDER BY "juegos"."nombre" ASC /*action='index',application='Ucdigital',controller='juegos'*/[0m
+  ↳ app/views/juegos/index.html.erb:69
+  Rendered juegos/index.html.erb within layouts/application (Duration: 24.5ms | GC: 1.8ms)
+  Rendered layout layouts/application.html.erb (Duration: 25.8ms | GC: 1.8ms)
+Completed 200 OK in 32ms (Views: 24.5ms | ActiveRecord: 2.7ms (2 queries, 0 cached) | GC: 1.8ms)
+
+
+Started GET "/juegos/1" for 127.0.0.1 at 2026-06-01 13:25:55 -0400
+Processing by JuegosController#show as HTML
+  Parameters: {"id" => "1"}
+  [1m[36mJuego Load (1.0ms)[0m  [1m[34mSELECT "juegos".* FROM "juegos" WHERE "juegos"."id" = 1 LIMIT 1 /*action='show',application='Ucdigital',controller='juegos'*/[0m
+  ↳ app/controllers/juegos_controller.rb:35:in 'JuegosController#show'
+  [1m[36mImportacionSteam Load (0.5ms)[0m  [1m[34mSELECT "importaciones_steam".* FROM "importaciones_steam" WHERE "importaciones_steam"."juego_id" = 1 AND NOT (("importaciones_steam"."raw_payload" = '' OR "importaciones_steam"."raw_payload" IS NULL)) ORDER BY "importaciones_steam"."updated_at" DESC LIMIT 1 /*action='show',application='Ucdigital',controller='juegos'*/[0m
+  ↳ app/models/juego.rb:9:in 'Juego#ultima_importacion_steam'
+  Rendering layout layouts/application.html.erb
+  Rendering juegos/show.html.erb within layouts/application
+  [1m[36mRequisitoJuego Exists? (0.5ms)[0m  [1m[34mSELECT 1 AS one FROM "requisitos_juegos" WHERE "requisitos_juegos"."juego_id" = 1 LIMIT 1 /*action='show',application='Ucdigital',controller='juegos'*/[0m
+  ↳ app/views/juegos/show.html.erb:9
+  [1m[36mRequisitoJuego Load (0.7ms)[0m  [1m[34mSELECT "requisitos_juegos".* FROM "requisitos_juegos" WHERE "requisitos_juegos"."juego_id" = 1 ORDER BY "requisitos_juegos"."preset" ASC, "requisitos_juegos"."resolucion" ASC, "requisitos_juegos"."fps_objetivo" ASC /*action='show',application='Ucdigital',controller='juegos'*/[0m
+  ↳ app/views/juegos/show.html.erb:11
+  [1m[36mRecomendacion Exists? (0.5ms)[0m  [1m[34mSELECT 1 AS one FROM "recomendaciones" WHERE "recomendaciones"."juego_id" = 1 LIMIT 1 /*action='show',application='Ucdigital',controller='juegos'*/[0m
+  ↳ app/views/juegos/show.html.erb:42
+  [1m[36mRecomendacion Load (1.0ms)[0m  [1m[34mSELECT "recomendaciones".* FROM "recomendaciones" WHERE "recomendaciones"."juego_id" = 1 ORDER BY "recomendaciones"."updated_at" DESC /*action='show',application='Ucdigital',controller='juegos'*/[0m
+  ↳ app/views/juegos/show.html.erb:44
+  [1m[36mRecomendacionItem Load (2.5ms)[0m  [1m[34mSELECT "recomendacion_items".* FROM "recomendacion_items" WHERE "recomendacion_items"."recomendacion_id" IN (144, 143, 142, 40, 21, 2, 89) /*action='show',application='Ucdigital',controller='juegos'*/[0m
+  ↳ app/views/juegos/show.html.erb:44
+  [1m[36mProducto Load (0.7ms)[0m  [1m[34mSELECT "productos".* FROM "productos" WHERE "productos"."id" IN (176, 99, 14, 270, 177, 27, 130, 175, 271, 172, 173, 174, 269, 221, 179, 137, 280, 109, 46, 281, 107, 85) /*action='show',application='Ucdigital',controller='juegos'*/[0m
+  ↳ app/views/juegos/show.html.erb:44
+  [1m[36mImportacionSteam Exists? (0.5ms)[0m  [1m[34mSELECT 1 AS one FROM "importaciones_steam" WHERE "importaciones_steam"."juego_id" = 1 LIMIT 1 /*action='show',application='Ucdigital',controller='juegos'*/[0m
+  ↳ app/views/juegos/show.html.erb:76
+  [1m[36mImportacionSteam Load (0.3ms)[0m  [1m[34mSELECT "importaciones_steam".* FROM "importaciones_steam" WHERE "importaciones_steam"."juego_id" = 1 ORDER BY "importaciones_steam"."updated_at" DESC /*action='show',application='Ucdigital',controller='juegos'*/[0m
+  ↳ app/views/juegos/show.html.erb:78
+  Rendered juegos/show.html.erb within layouts/application (Duration: 154.8ms | GC: 1.5ms)
+  Rendered layout layouts/application.html.erb (Duration: 157.6ms | GC: 1.8ms)
+Completed 200 OK in 175ms (Views: 151.9ms | ActiveRecord: 8.2ms (10 queries, 0 cached) | GC: 2.6ms)
+
+
+Started GET "/juegos/28" for 127.0.0.1 at 2026-06-01 13:25:57 -0400
+Processing by JuegosController#show as HTML
+  Parameters: {"id" => "28"}
+  [1m[36mJuego Load (0.7ms)[0m  [1m[34mSELECT "juegos".* FROM "juegos" WHERE "juegos"."id" = 28 LIMIT 1 /*action='show',application='Ucdigital',controller='juegos'*/[0m
+  ↳ app/controllers/juegos_controller.rb:35:in 'JuegosController#show'
+  [1m[36mImportacionSteam Load (0.7ms)[0m  [1m[34mSELECT "importaciones_steam".* FROM "importaciones_steam" WHERE "importaciones_steam"."juego_id" = 28 AND NOT (("importaciones_steam"."raw_payload" = '' OR "importaciones_steam"."raw_payload" IS NULL)) ORDER BY "importaciones_steam"."updated_at" DESC LIMIT 1 /*action='show',application='Ucdigital',controller='juegos'*/[0m
+  ↳ app/models/juego.rb:9:in 'Juego#ultima_importacion_steam'
+  Rendering layout layouts/application.html.erb
+  Rendering juegos/show.html.erb within layouts/application
+  [1m[36mRequisitoJuego Exists? (1.3ms)[0m  [1m[34mSELECT 1 AS one FROM "requisitos_juegos" WHERE "requisitos_juegos"."juego_id" = 28 LIMIT 1 /*action='show',application='Ucdigital',controller='juegos'*/[0m
+  ↳ app/views/juegos/show.html.erb:9
+  [1m[36mRequisitoJuego Load (0.8ms)[0m  [1m[34mSELECT "requisitos_juegos".* FROM "requisitos_juegos" WHERE "requisitos_juegos"."juego_id" = 28 ORDER BY "requisitos_juegos"."preset" ASC, "requisitos_juegos"."resolucion" ASC, "requisitos_juegos"."fps_objetivo" ASC /*action='show',application='Ucdigital',controller='juegos'*/[0m
+  ↳ app/views/juegos/show.html.erb:11
+  [1m[36mRecomendacion Exists? (0.6ms)[0m  [1m[34mSELECT 1 AS one FROM "recomendaciones" WHERE "recomendaciones"."juego_id" = 28 LIMIT 1 /*action='show',application='Ucdigital',controller='juegos'*/[0m
+  ↳ app/views/juegos/show.html.erb:42
+  [1m[36mRecomendacion Load (0.7ms)[0m  [1m[34mSELECT "recomendaciones".* FROM "recomendaciones" WHERE "recomendaciones"."juego_id" = 28 ORDER BY "recomendaciones"."updated_at" DESC /*action='show',application='Ucdigital',controller='juegos'*/[0m
+  ↳ app/views/juegos/show.html.erb:44
+  [1m[36mRecomendacionItem Load (7.1ms)[0m  [1m[34mSELECT "recomendacion_items".* FROM "recomendacion_items" WHERE "recomendacion_items"."recomendacion_id" IN (216, 215, 87, 77, 67, 138) /*action='show',application='Ucdigital',controller='juegos'*/[0m
+  ↳ app/views/juegos/show.html.erb:44
+  [1m[36mProducto Load (2.1ms)[0m  [1m[34mSELECT "productos".* FROM "productos" WHERE "productos"."id" IN (222, 173, 14, 282, 197, 99, 185, 283, 178, 179, 174, 274, 253, 200, 137, 109, 27, 130) /*action='show',application='Ucdigital',controller='juegos'*/[0m
+  ↳ app/views/juegos/show.html.erb:44
+  [1m[36mImportacionSteam Exists? (1.3ms)[0m  [1m[34mSELECT 1 AS one FROM "importaciones_steam" WHERE "importaciones_steam"."juego_id" = 28 LIMIT 1 /*action='show',application='Ucdigital',controller='juegos'*/[0m
+  ↳ app/views/juegos/show.html.erb:76
+  Rendered juegos/show.html.erb within layouts/application (Duration: 38.9ms | GC: 0.3ms)
+  Rendered layout layouts/application.html.erb (Duration: 41.9ms | GC: 0.7ms)
+Completed 200 OK in 53ms (Views: 29.3ms | ActiveRecord: 15.1ms (9 queries, 0 cached) | GC: 0.7ms)
+
+
+Started GET "/juegos/42" for 127.0.0.1 at 2026-06-01 13:26:00 -0400
+Processing by JuegosController#show as HTML
+  Parameters: {"id" => "42"}
+  [1m[36mJuego Load (0.6ms)[0m  [1m[34mSELECT "juegos".* FROM "juegos" WHERE "juegos"."id" = 42 LIMIT 1 /*action='show',application='Ucdigital',controller='juegos'*/[0m
+  ↳ app/controllers/juegos_controller.rb:35:in 'JuegosController#show'
+  [1m[36mImportacionSteam Load (0.5ms)[0m  [1m[34mSELECT "importaciones_steam".* FROM "importaciones_steam" WHERE "importaciones_steam"."juego_id" = 42 AND NOT (("importaciones_steam"."raw_payload" = '' OR "importaciones_steam"."raw_payload" IS NULL)) ORDER BY "importaciones_steam"."updated_at" DESC LIMIT 1 /*action='show',application='Ucdigital',controller='juegos'*/[0m
+  ↳ app/models/juego.rb:9:in 'Juego#ultima_importacion_steam'
+  Rendering layout layouts/application.html.erb
+  Rendering juegos/show.html.erb within layouts/application
+  [1m[36mRequisitoJuego Exists? (0.4ms)[0m  [1m[34mSELECT 1 AS one FROM "requisitos_juegos" WHERE "requisitos_juegos"."juego_id" = 42 LIMIT 1 /*action='show',application='Ucdigital',controller='juegos'*/[0m
+  ↳ app/views/juegos/show.html.erb:9
+  [1m[36mRequisitoJuego Load (0.6ms)[0m  [1m[34mSELECT "requisitos_juegos".* FROM "requisitos_juegos" WHERE "requisitos_juegos"."juego_id" = 42 ORDER BY "requisitos_juegos"."preset" ASC, "requisitos_juegos"."resolucion" ASC, "requisitos_juegos"."fps_objetivo" ASC /*action='show',application='Ucdigital',controller='juegos'*/[0m
+  ↳ app/views/juegos/show.html.erb:11
+  [1m[36mRecomendacion Exists? (0.5ms)[0m  [1m[34mSELECT 1 AS one FROM "recomendaciones" WHERE "recomendaciones"."juego_id" = 42 LIMIT 1 /*action='show',application='Ucdigital',controller='juegos'*/[0m
+  ↳ app/views/juegos/show.html.erb:42
+  [1m[36mRecomendacion Load (9.1ms)[0m  [1m[34mSELECT "recomendaciones".* FROM "recomendaciones" WHERE "recomendaciones"."juego_id" = 42 ORDER BY "recomendaciones"."updated_at" DESC /*action='show',application='Ucdigital',controller='juegos'*/[0m
+  ↳ app/views/juegos/show.html.erb:44
+  [1m[36mRecomendacionItem Load (0.7ms)[0m  [1m[34mSELECT "recomendacion_items".* FROM "recomendacion_items" WHERE "recomendacion_items"."recomendacion_id" IN (284, 283, 282, 281, 280) /*action='show',application='Ucdigital',controller='juegos'*/[0m
+  ↳ app/views/juegos/show.html.erb:44
+  [1m[36mProducto Load (0.7ms)[0m  [1m[34mSELECT "productos".* FROM "productos" WHERE "productos"."id" IN (217, 223, 137, 271, 178, 179, 275, 176, 173, 14, 276, 191, 198, 277, 107, 95, 130, 278) /*action='show',application='Ucdigital',controller='juegos'*/[0m
+  ↳ app/views/juegos/show.html.erb:44
+  [1m[36mImportacionSteam Exists? (0.7ms)[0m  [1m[34mSELECT 1 AS one FROM "importaciones_steam" WHERE "importaciones_steam"."juego_id" = 42 LIMIT 1 /*action='show',application='Ucdigital',controller='juegos'*/[0m
+  ↳ app/views/juegos/show.html.erb:76
+  Rendered juegos/show.html.erb within layouts/application (Duration: 26.5ms | GC: 0.2ms)
+  Rendered layout layouts/application.html.erb (Duration: 27.9ms | GC: 0.2ms)
+Completed 200 OK in 35ms (Views: 15.7ms | ActiveRecord: 13.8ms (9 queries, 0 cached) | GC: 0.2ms)
+
+
+Started GET "/personas/sign_in" for 127.0.0.1 at 2026-06-01 13:26:41 -0400
+Processing by Devise::SessionsController#new as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering devise/sessions/new.html.erb within layouts/application
+  Rendered devise/shared/_links.html.erb (Duration: 0.9ms | GC: 0.0ms)
+  Rendered devise/sessions/new.html.erb within layouts/application (Duration: 11.7ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 13.6ms | GC: 0.5ms)
+Completed 200 OK in 31ms (Views: 18.3ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 2.4ms)
+
+
+Started GET "/personas/sign_up" for 127.0.0.1 at 2026-06-01 13:26:47 -0400
+Processing by Devise::RegistrationsController#new as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering devise/registrations/new.html.erb within layouts/application
+  Rendered devise/shared/_error_messages.html.erb (Duration: 0.9ms | GC: 0.0ms)
+  Rendered devise/shared/_links.html.erb (Duration: 0.2ms | GC: 0.0ms)
+  Rendered devise/registrations/new.html.erb within layouts/application (Duration: 11.7ms | GC: 3.5ms)
+  Rendered layout layouts/application.html.erb (Duration: 13.2ms | GC: 3.5ms)
+Completed 200 OK in 18ms (Views: 15.6ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 3.5ms)
+
+
+Started GET "/personas/sign_in" for 127.0.0.1 at 2026-06-01 13:26:51 -0400
+Processing by Devise::SessionsController#new as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering devise/sessions/new.html.erb within layouts/application
+  Rendered devise/shared/_links.html.erb (Duration: 0.5ms | GC: 0.0ms)
+  Rendered devise/sessions/new.html.erb within layouts/application (Duration: 8.2ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 10.6ms | GC: 0.0ms)
+Completed 200 OK in 16ms (Views: 11.8ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+  [1m[36mActiveRecord::SchemaMigration Load (0.7ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='Ucdigital'*/[0m
+Started GET "/personas/sign_in" for 127.0.0.1 at 2026-06-01 13:29:30 -0400
+  
+Gem::LoadError (omniauth is not part of the bundle. Add it to your Gemfile.):
+  
+app/models/persona.rb:4:in '<class:Persona>'
+app/models/persona.rb:3:in '<main>'
+config/routes.rb:2:in 'block in <main>'
+config/routes.rb:1:in '<main>'
+Started GET "/favicon.ico" for 127.0.0.1 at 2026-06-01 13:29:30 -0400
+  
+ActionController::RoutingError (No route matches [GET] "/favicon.ico"):
+  
+  [1m[36mActiveRecord::SchemaMigration Load (6.5ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='Ucdigital'*/[0m
+Started GET "/personas/sign_in" for 127.0.0.1 at 2026-06-01 15:17:18 -0400
+  [1m[36mActiveRecord::SchemaMigration Load (1.8ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='Ucdigital'*/[0m
+Processing by Devise::SessionsController#new as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering devise/sessions/new.html.erb within layouts/application
+  Rendered devise/shared/_links.html.erb (Duration: 0.5ms | GC: 0.0ms)
+  Rendered devise/sessions/new.html.erb within layouts/application (Duration: 6.2ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 15.9ms | GC: 0.0ms)
+Completed 200 OK in 72ms (Views: 21.3ms | ActiveRecord: 24.5ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started POST "/personas/auth/steam" for 127.0.0.1 at 2026-06-01 15:17:22 -0400
+Processing by Personas::OmniauthCallbacksController#failure as HTML
+  Parameters: {"authenticity_token" => "[FILTERED]"}
+Redirected to http://127.0.0.1:3000/personas/sign_in
+↳ app/controllers/personas/omniauth_callbacks_controller.rb:13:in 'Personas::OmniauthCallbacksController#failure'
+Completed 302 Found in 3ms (ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/personas/sign_in" for 127.0.0.1 at 2026-06-01 15:17:22 -0400
+Processing by Devise::SessionsController#new as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering devise/sessions/new.html.erb within layouts/application
+  Rendered devise/shared/_links.html.erb (Duration: 0.4ms | GC: 0.0ms)
+  Rendered devise/sessions/new.html.erb within layouts/application (Duration: 1.7ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 3.0ms | GC: 0.0ms)
+Completed 200 OK in 6ms (Views: 3.6ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/personas/sign_up" for 127.0.0.1 at 2026-06-01 15:17:31 -0400
+Processing by Devise::RegistrationsController#new as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering devise/registrations/new.html.erb within layouts/application
+  Rendered devise/shared/_error_messages.html.erb (Duration: 1.1ms | GC: 0.0ms)
+  Rendered devise/shared/_links.html.erb (Duration: 0.5ms | GC: 0.0ms)
+  Rendered devise/registrations/new.html.erb within layouts/application (Duration: 5.9ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 7.3ms | GC: 0.0ms)
+Completed 200 OK in 13ms (Views: 9.7ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started POST "/personas/auth/steam" for 127.0.0.1 at 2026-06-01 15:17:38 -0400
+Processing by Personas::OmniauthCallbacksController#failure as HTML
+  Parameters: {"authenticity_token" => "[FILTERED]"}
+Redirected to http://127.0.0.1:3000/personas/sign_in
+↳ app/controllers/personas/omniauth_callbacks_controller.rb:13:in 'Personas::OmniauthCallbacksController#failure'
+Completed 302 Found in 7ms (ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/personas/sign_in" for 127.0.0.1 at 2026-06-01 15:17:38 -0400
+Processing by Devise::SessionsController#new as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering devise/sessions/new.html.erb within layouts/application
+  Rendered devise/shared/_links.html.erb (Duration: 0.3ms | GC: 0.0ms)
+  Rendered devise/sessions/new.html.erb within layouts/application (Duration: 2.0ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 2.9ms | GC: 0.0ms)
+Completed 200 OK in 10ms (Views: 3.8ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started POST "/personas/auth/steam" for 127.0.0.1 at 2026-06-01 15:18:44 -0400
+Processing by Personas::OmniauthCallbacksController#failure as HTML
+  Parameters: {"authenticity_token" => "[FILTERED]"}
+Redirected to http://127.0.0.1:3000/personas/sign_in
+↳ app/controllers/personas/omniauth_callbacks_controller.rb:13:in 'Personas::OmniauthCallbacksController#failure'
+Completed 302 Found in 5ms (ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/personas/sign_in" for 127.0.0.1 at 2026-06-01 15:18:44 -0400
+Processing by Devise::SessionsController#new as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering devise/sessions/new.html.erb within layouts/application
+  Rendered devise/shared/_links.html.erb (Duration: 0.4ms | GC: 0.0ms)
+  Rendered devise/sessions/new.html.erb within layouts/application (Duration: 5.2ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 6.3ms | GC: 0.0ms)
+Completed 200 OK in 9ms (Views: 6.8ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+[dotenv] Set [36mSTEAM_WEB_API_KEY[0m, [36mSTEAM_API_KEY[0m, [36mAWS_ACCESS_KEY_ID[0m, [36mAWS_SECRET_ACCESS_KEY[0m, [36mAWS_REGION[0m, [36mAWS_BUCKET[0m
+[dotenv] Loaded [33m.env[0m
+Started GET "/personas/sign_in" for 127.0.0.1 at 2026-06-01 16:51:30 -0400
+Processing by Devise::SessionsController#new as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering devise/sessions/new.html.erb within layouts/application
+  Rendered devise/shared/_links.html.erb (Duration: 15.6ms | GC: 6.5ms)
+  Rendered devise/sessions/new.html.erb within layouts/application (Duration: 31.6ms | GC: 8.7ms)
+  Rendered layout layouts/application.html.erb (Duration: 38.3ms | GC: 12.1ms)
+Completed 200 OK in 94ms (Views: 48.4ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 22.6ms)
+
+
+Started GET "/personas/sign_up" for 127.0.0.1 at 2026-06-01 16:51:32 -0400
+Processing by Devise::RegistrationsController#new as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering devise/registrations/new.html.erb within layouts/application
+  Rendered devise/shared/_error_messages.html.erb (Duration: 0.3ms | GC: 0.0ms)
+  Rendered devise/shared/_links.html.erb (Duration: 1.6ms | GC: 0.7ms)
+  Rendered devise/registrations/new.html.erb within layouts/application (Duration: 14.9ms | GC: 4.8ms)
+  Rendered layout layouts/application.html.erb (Duration: 18.6ms | GC: 6.5ms)
+Completed 200 OK in 43ms (Views: 23.2ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 16.9ms)
+
+
+Started POST "/personas/auth/steam" for 127.0.0.1 at 2026-06-01 16:51:32 -0400
+Processing by Personas::OmniauthCallbacksController#failure as HTML
+  Parameters: {"authenticity_token" => "[FILTERED]"}
+Redirected to http://127.0.0.1:3000/personas/sign_in
+↳ app/controllers/personas/omniauth_callbacks_controller.rb:13:in 'Personas::OmniauthCallbacksController#failure'
+Completed 302 Found in 4ms (ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/personas/sign_in" for 127.0.0.1 at 2026-06-01 16:51:33 -0400
+Processing by Devise::SessionsController#new as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering devise/sessions/new.html.erb within layouts/application
+  Rendered devise/shared/_links.html.erb (Duration: 0.4ms | GC: 0.0ms)
+  Rendered devise/sessions/new.html.erb within layouts/application (Duration: 1.6ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 2.7ms | GC: 0.0ms)
+Completed 200 OK in 9ms (Views: 3.4ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 1.9ms)
+
+
+Started POST "/personas/auth/steam" for 127.0.0.1 at 2026-06-01 16:51:43 -0400
+Processing by Personas::OmniauthCallbacksController#failure as HTML
+  Parameters: {"authenticity_token" => "[FILTERED]"}
+Redirected to http://127.0.0.1:3000/personas/sign_in
+↳ app/controllers/personas/omniauth_callbacks_controller.rb:13:in 'Personas::OmniauthCallbacksController#failure'
+Completed 302 Found in 27ms (ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 3.0ms)
+
+
+Started GET "/personas/sign_in" for 127.0.0.1 at 2026-06-01 16:51:43 -0400
+Processing by Devise::SessionsController#new as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering devise/sessions/new.html.erb within layouts/application
+  Rendered devise/shared/_links.html.erb (Duration: 0.4ms | GC: 0.0ms)
+  Rendered devise/sessions/new.html.erb within layouts/application (Duration: 2.4ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 9.0ms | GC: 2.5ms)
+Completed 200 OK in 12ms (Views: 10.0ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 2.5ms)
+
+
+Started GET "/personas/sign_up" for 127.0.0.1 at 2026-06-01 16:51:43 -0400
+Processing by Devise::RegistrationsController#new as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering devise/registrations/new.html.erb within layouts/application
+  Rendered devise/shared/_error_messages.html.erb (Duration: 0.1ms | GC: 0.0ms)
+  Rendered devise/shared/_links.html.erb (Duration: 0.5ms | GC: 0.0ms)
+  Rendered devise/registrations/new.html.erb within layouts/application (Duration: 2.8ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 4.2ms | GC: 0.0ms)
+Completed 200 OK in 8ms (Views: 5.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/personas/sign_up" for 127.0.0.1 at 2026-06-01 16:53:12 -0400
+Processing by Devise::RegistrationsController#new as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering devise/registrations/new.html.erb within layouts/application
+  Rendered devise/shared/_error_messages.html.erb (Duration: 0.1ms | GC: 0.0ms)
+  Rendered devise/shared/_links.html.erb (Duration: 0.6ms | GC: 0.0ms)
+  Rendered devise/registrations/new.html.erb within layouts/application (Duration: 8.9ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 11.0ms | GC: 0.0ms)
+Completed 200 OK in 20ms (Views: 13.8ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started POST "/personas/auth/steam" for 127.0.0.1 at 2026-06-01 16:53:13 -0400
+Processing by Personas::OmniauthCallbacksController#failure as HTML
+  Parameters: {"authenticity_token" => "[FILTERED]"}
+Redirected to http://127.0.0.1:3000/personas/sign_in
+↳ app/controllers/personas/omniauth_callbacks_controller.rb:13:in 'Personas::OmniauthCallbacksController#failure'
+Completed 302 Found in 4ms (ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/personas/sign_in" for 127.0.0.1 at 2026-06-01 16:53:13 -0400
+Processing by Devise::SessionsController#new as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering devise/sessions/new.html.erb within layouts/application
+  Rendered devise/shared/_links.html.erb (Duration: 0.4ms | GC: 0.0ms)
+  Rendered devise/sessions/new.html.erb within layouts/application (Duration: 1.4ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 2.4ms | GC: 0.0ms)
+Completed 200 OK in 16ms (Views: 3.4ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 2.3ms)
+
+
+Started POST "/personas/auth/steam" for 127.0.0.1 at 2026-06-01 16:54:58 -0400
+Processing by Personas::OmniauthCallbacksController#failure as HTML
+  Parameters: {"authenticity_token" => "[FILTERED]"}
+Redirected to http://127.0.0.1:3000/personas/sign_in
+↳ app/controllers/personas/omniauth_callbacks_controller.rb:13:in 'Personas::OmniauthCallbacksController#failure'
+Completed 302 Found in 13ms (ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 2.7ms)
+
+
+Started GET "/personas/sign_in" for 127.0.0.1 at 2026-06-01 16:54:58 -0400
+Processing by Devise::SessionsController#new as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering devise/sessions/new.html.erb within layouts/application
+  Rendered devise/shared/_links.html.erb (Duration: 0.3ms | GC: 0.0ms)
+  Rendered devise/sessions/new.html.erb within layouts/application (Duration: 2.2ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 8.5ms | GC: 0.8ms)
+Completed 200 OK in 12ms (Views: 9.3ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.8ms)
+
+
+[dotenv] Set [36mSTEAM_WEB_API_KEY[0m, [36mSTEAM_API_KEY[0m, [36mAWS_ACCESS_KEY_ID[0m, [36mAWS_SECRET_ACCESS_KEY[0m, [36mAWS_REGION[0m, [36mAWS_BUCKET[0m
+[dotenv] Loaded [33m.env[0m
+Started GET "/" for 127.0.0.1 at 2026-06-01 16:57:19 -0400
+Processing by HomeController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering home/index.html.erb within layouts/application
+  Rendered home/index.html.erb within layouts/application (Duration: 3.9ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 8.8ms | GC: 0.0ms)
+Completed 200 OK in 13ms (Views: 10.2ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/personas/sign_in" for 127.0.0.1 at 2026-06-01 16:57:25 -0400
+Processing by Devise::SessionsController#new as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering devise/sessions/new.html.erb within layouts/application
+  Rendered devise/shared/_links.html.erb (Duration: 0.7ms | GC: 0.0ms)
+  Rendered devise/sessions/new.html.erb within layouts/application (Duration: 3.4ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 4.1ms | GC: 0.0ms)
+Completed 200 OK in 25ms (Views: 6.4ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started POST "/personas/auth/steam" for 127.0.0.1 at 2026-06-01 16:57:29 -0400
+Processing by Personas::OmniauthCallbacksController#failure as HTML
+  Parameters: {"authenticity_token" => "[FILTERED]"}
+Steam auth failure: authenticity_error
+Redirected to http://127.0.0.1:3000/personas/sign_in
+↳ app/controllers/personas/omniauth_callbacks_controller.rb:17:in 'Personas::OmniauthCallbacksController#failure'
+Completed 302 Found in 3ms (ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/personas/sign_in" for 127.0.0.1 at 2026-06-01 16:57:29 -0400
+Processing by Devise::SessionsController#new as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering devise/sessions/new.html.erb within layouts/application
+  Rendered devise/shared/_links.html.erb (Duration: 0.3ms | GC: 0.0ms)
+  Rendered devise/sessions/new.html.erb within layouts/application (Duration: 1.3ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 2.1ms | GC: 0.0ms)
+Completed 200 OK in 4ms (Views: 2.5ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started POST "/personas/auth/steam" for 127.0.0.1 at 2026-06-01 16:58:33 -0400
+Processing by Personas::OmniauthCallbacksController#failure as HTML
+  Parameters: {"authenticity_token" => "[FILTERED]"}
+Steam auth failure: authenticity_error
+Redirected to http://127.0.0.1:3000/personas/sign_in
+↳ app/controllers/personas/omniauth_callbacks_controller.rb:17:in 'Personas::OmniauthCallbacksController#failure'
+Completed 302 Found in 4ms (ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/personas/sign_in" for 127.0.0.1 at 2026-06-01 16:58:34 -0400
+Processing by Devise::SessionsController#new as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering devise/sessions/new.html.erb within layouts/application
+  Rendered devise/shared/_links.html.erb (Duration: 1.3ms | GC: 0.0ms)
+  Rendered devise/sessions/new.html.erb within layouts/application (Duration: 6.3ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 8.3ms | GC: 0.0ms)
+Completed 200 OK in 15ms (Views: 10.4ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/personas/sign_up" for 127.0.0.1 at 2026-06-01 16:58:38 -0400
+Processing by Devise::RegistrationsController#new as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering devise/registrations/new.html.erb within layouts/application
+  Rendered devise/shared/_error_messages.html.erb (Duration: 1.1ms | GC: 0.0ms)
+  Rendered devise/shared/_links.html.erb (Duration: 0.4ms | GC: 0.0ms)
+  Rendered devise/registrations/new.html.erb within layouts/application (Duration: 6.2ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 7.3ms | GC: 0.0ms)
+Completed 200 OK in 14ms (Views: 9.7ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/personas/sign_in" for 127.0.0.1 at 2026-06-01 16:58:39 -0400
+Processing by Devise::SessionsController#new as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering devise/sessions/new.html.erb within layouts/application
+  Rendered devise/shared/_links.html.erb (Duration: 0.6ms | GC: 0.0ms)
+  Rendered devise/sessions/new.html.erb within layouts/application (Duration: 2.3ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 3.9ms | GC: 0.0ms)
+Completed 200 OK in 8ms (Views: 4.9ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/personas/sign_up" for 127.0.0.1 at 2026-06-01 16:58:41 -0400
+Processing by Devise::RegistrationsController#new as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering devise/registrations/new.html.erb within layouts/application
+  Rendered devise/shared/_error_messages.html.erb (Duration: 0.0ms | GC: 0.0ms)
+  Rendered devise/shared/_links.html.erb (Duration: 1.4ms | GC: 0.0ms)
+  Rendered devise/registrations/new.html.erb within layouts/application (Duration: 3.9ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 5.4ms | GC: 0.0ms)
+Completed 200 OK in 9ms (Views: 6.3ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started POST "/personas/auth/steam" for 127.0.0.1 at 2026-06-01 16:58:43 -0400
+Processing by Personas::OmniauthCallbacksController#failure as HTML
+  Parameters: {"authenticity_token" => "[FILTERED]"}
+Steam auth failure: authenticity_error
+Redirected to http://127.0.0.1:3000/personas/sign_in
+↳ app/controllers/personas/omniauth_callbacks_controller.rb:17:in 'Personas::OmniauthCallbacksController#failure'
+Completed 302 Found in 2ms (ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/personas/sign_in" for 127.0.0.1 at 2026-06-01 16:58:43 -0400
+Processing by Devise::SessionsController#new as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering devise/sessions/new.html.erb within layouts/application
+  Rendered devise/shared/_links.html.erb (Duration: 0.3ms | GC: 0.0ms)
+  Rendered devise/sessions/new.html.erb within layouts/application (Duration: 2.1ms | GC: 0.8ms)
+  Rendered layout layouts/application.html.erb (Duration: 2.7ms | GC: 0.8ms)
+Completed 200 OK in 4ms (Views: 3.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.8ms)
+
+
+Started POST "/personas/auth/steam" for 127.0.0.1 at 2026-06-01 16:58:56 -0400
+Processing by Personas::OmniauthCallbacksController#failure as HTML
+  Parameters: {"authenticity_token" => "[FILTERED]"}
+Steam auth failure: authenticity_error
+Redirected to http://127.0.0.1:3000/personas/sign_in
+↳ app/controllers/personas/omniauth_callbacks_controller.rb:17:in 'Personas::OmniauthCallbacksController#failure'
+Completed 302 Found in 23ms (ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/personas/sign_in" for 127.0.0.1 at 2026-06-01 16:58:56 -0400
+Processing by Devise::SessionsController#new as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering devise/sessions/new.html.erb within layouts/application
+  Rendered devise/shared/_links.html.erb (Duration: 0.6ms | GC: 0.0ms)
+  Rendered devise/sessions/new.html.erb within layouts/application (Duration: 2.8ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 4.5ms | GC: 0.0ms)
+Completed 200 OK in 13ms (Views: 6.8ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/juegos" for 127.0.0.1 at 2026-06-01 16:58:58 -0400
+Processing by JuegosController#index as HTML
+  [1m[36mJuego Pluck (3.5ms)[0m  [1m[34mSELECT DISTINCT "juegos"."genero" FROM "juegos" ORDER BY "juegos"."genero" ASC /*action='index',application='Ucdigital',controller='juegos'*/[0m
+  ↳ app/controllers/juegos_controller.rb:10:in 'JuegosController#index'
+  Rendering layout layouts/application.html.erb
+  Rendering juegos/index.html.erb within layouts/application
+  [1m[36mJuego Load (9.6ms)[0m  [1m[34mSELECT "juegos".* FROM "juegos" ORDER BY "juegos"."nombre" ASC /*action='index',application='Ucdigital',controller='juegos'*/[0m
+  ↳ app/views/juegos/index.html.erb:69
+  Rendered juegos/index.html.erb within layouts/application (Duration: 33.6ms | GC: 1.9ms)
+  Rendered layout layouts/application.html.erb (Duration: 34.7ms | GC: 1.9ms)
+Completed 200 OK in 348ms (Views: 26.4ms | ActiveRecord: 55.4ms (2 queries, 0 cached) | GC: 4.8ms)
+
+
+[dotenv] Set [36mSTEAM_WEB_API_KEY[0m, [36mSTEAM_API_KEY[0m, [36mAWS_ACCESS_KEY_ID[0m, [36mAWS_SECRET_ACCESS_KEY[0m, [36mAWS_REGION[0m, [36mAWS_BUCKET[0m
+[dotenv] Loaded [33m.env[0m
+Started GET "/" for 127.0.0.1 at 2026-06-01 17:09:01 -0400
+Processing by HomeController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering home/index.html.erb within layouts/application
+  Rendered home/index.html.erb within layouts/application (Duration: 1.8ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 6.6ms | GC: 0.0ms)
+Completed 200 OK in 12ms (Views: 8.5ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/personas/sign_in" for 127.0.0.1 at 2026-06-01 17:09:03 -0400
+Processing by Devise::SessionsController#new as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering devise/sessions/new.html.erb within layouts/application
+  Rendered devise/shared/_links.html.erb (Duration: 1.0ms | GC: 0.0ms)
+  Rendered devise/sessions/new.html.erb within layouts/application (Duration: 4.3ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 5.1ms | GC: 0.0ms)
+Completed 200 OK in 19ms (Views: 7.3ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started POST "/personas/auth/steam" for 127.0.0.1 at 2026-06-01 17:09:04 -0400
+Processing by Personas::OmniauthCallbacksController#failure as HTML
+  Parameters: {"authenticity_token" => "[FILTERED]"}
+Steam auth failure: authenticity_error
+Redirected to http://127.0.0.1:3000/personas/sign_in
+↳ app/controllers/personas/omniauth_callbacks_controller.rb:17:in 'Personas::OmniauthCallbacksController#failure'
+Completed 302 Found in 4ms (ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/personas/sign_in" for 127.0.0.1 at 2026-06-01 17:09:04 -0400
+Processing by Devise::SessionsController#new as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering devise/sessions/new.html.erb within layouts/application
+  Rendered devise/shared/_links.html.erb (Duration: 0.4ms | GC: 0.0ms)
+  Rendered devise/sessions/new.html.erb within layouts/application (Duration: 1.5ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 2.7ms | GC: 0.0ms)
+Completed 200 OK in 5ms (Views: 3.3ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/personas/password/new" for 127.0.0.1 at 2026-06-01 17:09:11 -0400
+Processing by Devise::PasswordsController#new as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering devise/passwords/new.html.erb within layouts/application
+  Rendered devise/shared/_error_messages.html.erb (Duration: 0.7ms | GC: 0.0ms)
+  Rendered devise/shared/_links.html.erb (Duration: 1.1ms | GC: 0.0ms)
+  Rendered devise/passwords/new.html.erb within layouts/application (Duration: 8.9ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 10.2ms | GC: 0.0ms)
+Completed 200 OK in 18ms (Views: 13.4ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started POST "/personas/auth/steam" for 127.0.0.1 at 2026-06-01 17:09:26 -0400
+Processing by Personas::OmniauthCallbacksController#failure as HTML
+  Parameters: {"authenticity_token" => "[FILTERED]"}
+Steam auth failure: authenticity_error
+Redirected to http://127.0.0.1:3000/personas/sign_in
+↳ app/controllers/personas/omniauth_callbacks_controller.rb:17:in 'Personas::OmniauthCallbacksController#failure'
+Completed 302 Found in 14ms (ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/personas/sign_in" for 127.0.0.1 at 2026-06-01 17:09:26 -0400
+Processing by Devise::SessionsController#new as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering devise/sessions/new.html.erb within layouts/application
+  Rendered devise/shared/_links.html.erb (Duration: 0.4ms | GC: 0.0ms)
+  Rendered devise/sessions/new.html.erb within layouts/application (Duration: 2.0ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 3.1ms | GC: 0.0ms)
+Completed 200 OK in 6ms (Views: 3.9ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/" for 127.0.0.1 at 2026-06-01 17:11:02 -0400
+Processing by HomeController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering home/index.html.erb within layouts/application
+  Rendered home/index.html.erb within layouts/application (Duration: 12.3ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 19.3ms | GC: 0.0ms)
+Completed 200 OK in 28ms (Views: 23.0ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/catalogo" for 127.0.0.1 at 2026-06-01 17:11:05 -0400
+Processing by CatalogoController#index as HTML
+  [1m[36mProducto Count (8.9ms)[0m  [1m[34mSELECT COUNT(*) FROM "productos" WHERE "productos"."estado_publicacion" = 'activo' /*action='index',application='Ucdigital',controller='catalogo'*/[0m
+  ↳ app/controllers/catalogo_controller.rb:3:in 'CatalogoController#index'
+  [1m[36mJuego Count (0.9ms)[0m  [1m[34mSELECT COUNT(*) FROM "juegos" /*action='index',application='Ucdigital',controller='catalogo'*/[0m
+  ↳ app/controllers/catalogo_controller.rb:4:in 'CatalogoController#index'
+  [1m[36mProducto Pluck (1.2ms)[0m  [1m[34mSELECT DISTINCT "productos"."categoria" FROM "productos" WHERE "productos"."estado_publicacion" = 'activo' ORDER BY "productos"."categoria" ASC /*action='index',application='Ucdigital',controller='catalogo'*/[0m
+  ↳ app/controllers/catalogo_controller.rb:7:in 'CatalogoController#index'
+  [1m[36mRequisitoJuego Pluck (4.1ms)[0m  [1m[34mSELECT DISTINCT "requisitos_juegos"."preset" FROM "requisitos_juegos" ORDER BY "requisitos_juegos"."preset" ASC /*action='index',application='Ucdigital',controller='catalogo'*/[0m
+  ↳ app/controllers/catalogo_controller.rb:35:in 'CatalogoController#index'
+  [1m[36mRequisitoJuego Pluck (0.3ms)[0m  [1m[34mSELECT DISTINCT "requisitos_juegos"."resolucion" FROM "requisitos_juegos" ORDER BY "requisitos_juegos"."resolucion" ASC /*action='index',application='Ucdigital',controller='catalogo'*/[0m
+  ↳ app/controllers/catalogo_controller.rb:36:in 'CatalogoController#index'
+  Rendering layout layouts/application.html.erb
+  Rendering catalogo/index.html.erb within layouts/application
+  [1m[36mProducto Exists? (0.4ms)[0m  [1m[34mSELECT 1 AS one FROM "productos" WHERE "productos"."estado_publicacion" = 'activo' LIMIT 1 /*action='index',application='Ucdigital',controller='catalogo'*/[0m
+  ↳ app/views/catalogo/index.html.erb:109
+  [1m[36mProducto Load (2.2ms)[0m  [1m[34mSELECT "productos".* FROM "productos" WHERE "productos"."estado_publicacion" = 'activo' ORDER BY "productos"."created_at" DESC LIMIT 8 /*action='index',application='Ucdigital',controller='catalogo'*/[0m
+  ↳ app/views/catalogo/index.html.erb:111
+  [1m[36mPersona Load (5.2ms)[0m  [1m[34mSELECT "personas".* FROM "personas" WHERE "personas"."id" = 3 /*action='index',application='Ucdigital',controller='catalogo'*/[0m
+  ↳ app/views/catalogo/index.html.erb:111
+  [1m[36mJuego Exists? (0.2ms)[0m  [1m[34mSELECT 1 AS one FROM "juegos" LIMIT 1 /*action='index',application='Ucdigital',controller='catalogo'*/[0m
+  ↳ app/views/catalogo/index.html.erb:127
+  [1m[36mJuego Load (0.2ms)[0m  [1m[34mSELECT "juegos".* FROM "juegos" ORDER BY "juegos"."created_at" DESC LIMIT 8 /*action='index',application='Ucdigital',controller='catalogo'*/[0m
+  ↳ app/views/catalogo/index.html.erb:129
+  Rendered catalogo/index.html.erb within layouts/application (Duration: 30.7ms | GC: 2.6ms)
+  Rendered layout layouts/application.html.erb (Duration: 31.6ms | GC: 2.6ms)
+Completed 200 OK in 234ms (Views: 23.6ms | ActiveRecord: 63.2ms (10 queries, 0 cached) | GC: 23.8ms)
+
+
+Started GET "/catalogo" for 127.0.0.1 at 2026-06-01 17:11:07 -0400
+Processing by CatalogoController#index as HTML
+  [1m[36mProducto Count (0.6ms)[0m  [1m[34mSELECT COUNT(*) FROM "productos" WHERE "productos"."estado_publicacion" = 'activo' /*action='index',application='Ucdigital',controller='catalogo'*/[0m
+  ↳ app/controllers/catalogo_controller.rb:3:in 'CatalogoController#index'
+  [1m[36mJuego Count (0.2ms)[0m  [1m[34mSELECT COUNT(*) FROM "juegos" /*action='index',application='Ucdigital',controller='catalogo'*/[0m
+  ↳ app/controllers/catalogo_controller.rb:4:in 'CatalogoController#index'
+  [1m[36mProducto Pluck (0.4ms)[0m  [1m[34mSELECT DISTINCT "productos"."categoria" FROM "productos" WHERE "productos"."estado_publicacion" = 'activo' ORDER BY "productos"."categoria" ASC /*action='index',application='Ucdigital',controller='catalogo'*/[0m
+  ↳ app/controllers/catalogo_controller.rb:7:in 'CatalogoController#index'
+  [1m[36mRequisitoJuego Pluck (0.3ms)[0m  [1m[34mSELECT DISTINCT "requisitos_juegos"."preset" FROM "requisitos_juegos" ORDER BY "requisitos_juegos"."preset" ASC /*action='index',application='Ucdigital',controller='catalogo'*/[0m
+  ↳ app/controllers/catalogo_controller.rb:35:in 'CatalogoController#index'
+  [1m[36mRequisitoJuego Pluck (0.3ms)[0m  [1m[34mSELECT DISTINCT "requisitos_juegos"."resolucion" FROM "requisitos_juegos" ORDER BY "requisitos_juegos"."resolucion" ASC /*action='index',application='Ucdigital',controller='catalogo'*/[0m
+  ↳ app/controllers/catalogo_controller.rb:36:in 'CatalogoController#index'
+  Rendering layout layouts/application.html.erb
+  Rendering catalogo/index.html.erb within layouts/application
+  [1m[36mProducto Exists? (0.4ms)[0m  [1m[34mSELECT 1 AS one FROM "productos" WHERE "productos"."estado_publicacion" = 'activo' LIMIT 1 /*action='index',application='Ucdigital',controller='catalogo'*/[0m
+  ↳ app/views/catalogo/index.html.erb:109
+  [1m[36mProducto Load (0.5ms)[0m  [1m[34mSELECT "productos".* FROM "productos" WHERE "productos"."estado_publicacion" = 'activo' ORDER BY "productos"."created_at" DESC LIMIT 8 /*action='index',application='Ucdigital',controller='catalogo'*/[0m
+  ↳ app/views/catalogo/index.html.erb:111
+  [1m[36mPersona Load (0.2ms)[0m  [1m[34mSELECT "personas".* FROM "personas" WHERE "personas"."id" = 3 /*action='index',application='Ucdigital',controller='catalogo'*/[0m
+  ↳ app/views/catalogo/index.html.erb:111
+  [1m[36mJuego Exists? (0.2ms)[0m  [1m[34mSELECT 1 AS one FROM "juegos" LIMIT 1 /*action='index',application='Ucdigital',controller='catalogo'*/[0m
+  ↳ app/views/catalogo/index.html.erb:127
+  [1m[36mJuego Load (0.2ms)[0m  [1m[34mSELECT "juegos".* FROM "juegos" ORDER BY "juegos"."created_at" DESC LIMIT 8 /*action='index',application='Ucdigital',controller='catalogo'*/[0m
+  ↳ app/views/catalogo/index.html.erb:129
+  Rendered catalogo/index.html.erb within layouts/application (Duration: 5.9ms | GC: 0.4ms)
+  Rendered layout layouts/application.html.erb (Duration: 6.4ms | GC: 0.4ms)
+Completed 200 OK in 11ms (Views: 5.3ms | ActiveRecord: 3.1ms (10 queries, 0 cached) | GC: 0.6ms)
+
+
+Started GET "/productos" for 127.0.0.1 at 2026-06-01 17:11:12 -0400
+Processing by ProductosController#index as HTML
+  [1m[36mProducto Pluck (1.0ms)[0m  [1m[34mSELECT DISTINCT "productos"."categoria" FROM "productos" ORDER BY "productos"."categoria" ASC /*action='index',application='Ucdigital',controller='productos'*/[0m
+  ↳ app/controllers/productos_controller.rb:8:in 'ProductosController#index'
+  [1m[36mProducto Pluck (0.8ms)[0m  [1m[34mSELECT DISTINCT "productos"."estado_publicacion" FROM "productos" ORDER BY "productos"."estado_publicacion" ASC /*action='index',application='Ucdigital',controller='productos'*/[0m
+  ↳ app/controllers/productos_controller.rb:19:in 'ProductosController#index'
+  [1m[36mProducto Pluck (0.6ms)[0m  [1m[34mSELECT DISTINCT "productos"."condicion" FROM "productos" ORDER BY "productos"."condicion" ASC /*action='index',application='Ucdigital',controller='productos'*/[0m
+  ↳ app/controllers/productos_controller.rb:20:in 'ProductosController#index'
+  Rendering layout layouts/application.html.erb
+  Rendering productos/index.html.erb within layouts/application
+  [1m[36mProducto Load (2.0ms)[0m  [1m[34mSELECT "productos".* FROM "productos" WHERE "productos"."estado_publicacion" = 'activo' ORDER BY "productos"."created_at" DESC /*action='index',application='Ucdigital',controller='productos'*/[0m
+  ↳ app/views/productos/index.html.erb:69
+  [1m[36mPersona Load (1.1ms)[0m  [1m[34mSELECT "personas".* FROM "personas" WHERE "personas"."id" IN (3, 16, 15, 14, 13, 12, 11, 8, 7, 10, 9, 4, 1) /*action='index',application='Ucdigital',controller='productos'*/[0m
+  ↳ app/views/productos/index.html.erb:69
+  Rendered productos/index.html.erb within layouts/application (Duration: 35.0ms | GC: 3.7ms)
+  Rendered layout layouts/application.html.erb (Duration: 36.6ms | GC: 3.7ms)
+Completed 200 OK in 51ms (Views: 35.0ms | ActiveRecord: 5.4ms (5 queries, 0 cached) | GC: 3.7ms)
+
+
+Started GET "/juegos" for 127.0.0.1 at 2026-06-01 17:11:13 -0400
+Processing by JuegosController#index as HTML
+  [1m[36mJuego Pluck (0.8ms)[0m  [1m[34mSELECT DISTINCT "juegos"."genero" FROM "juegos" ORDER BY "juegos"."genero" ASC /*action='index',application='Ucdigital',controller='juegos'*/[0m
+  ↳ app/controllers/juegos_controller.rb:10:in 'JuegosController#index'
+  Rendering layout layouts/application.html.erb
+  Rendering juegos/index.html.erb within layouts/application
+  [1m[36mJuego Load (0.5ms)[0m  [1m[34mSELECT "juegos".* FROM "juegos" ORDER BY "juegos"."nombre" ASC /*action='index',application='Ucdigital',controller='juegos'*/[0m
+  ↳ app/views/juegos/index.html.erb:69
+  Rendered juegos/index.html.erb within layouts/application (Duration: 8.0ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 9.8ms | GC: 0.0ms)
+Completed 200 OK in 18ms (Views: 11.2ms | ActiveRecord: 1.3ms (2 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/juegos/32" for 127.0.0.1 at 2026-06-01 17:11:17 -0400
+Processing by JuegosController#show as HTML
+  Parameters: {"id" => "32"}
+  [1m[36mJuego Load (7.2ms)[0m  [1m[34mSELECT "juegos".* FROM "juegos" WHERE "juegos"."id" = 32 LIMIT 1 /*action='show',application='Ucdigital',controller='juegos'*/[0m
+  ↳ app/controllers/juegos_controller.rb:35:in 'JuegosController#show'
+  [1m[36mImportacionSteam Load (2.1ms)[0m  [1m[34mSELECT "importaciones_steam".* FROM "importaciones_steam" WHERE "importaciones_steam"."juego_id" = 32 AND NOT (("importaciones_steam"."raw_payload" = '' OR "importaciones_steam"."raw_payload" IS NULL)) ORDER BY "importaciones_steam"."updated_at" DESC LIMIT 1 /*action='show',application='Ucdigital',controller='juegos'*/[0m
+  ↳ app/models/juego.rb:9:in 'Juego#ultima_importacion_steam'
+  Rendering layout layouts/application.html.erb
+  Rendering juegos/show.html.erb within layouts/application
+  [1m[36mRequisitoJuego Exists? (1.1ms)[0m  [1m[34mSELECT 1 AS one FROM "requisitos_juegos" WHERE "requisitos_juegos"."juego_id" = 32 LIMIT 1 /*action='show',application='Ucdigital',controller='juegos'*/[0m
+  ↳ app/views/juegos/show.html.erb:9
+  [1m[36mRequisitoJuego Load (1.2ms)[0m  [1m[34mSELECT "requisitos_juegos".* FROM "requisitos_juegos" WHERE "requisitos_juegos"."juego_id" = 32 ORDER BY "requisitos_juegos"."preset" ASC, "requisitos_juegos"."resolucion" ASC, "requisitos_juegos"."fps_objetivo" ASC /*action='show',application='Ucdigital',controller='juegos'*/[0m
+  ↳ app/views/juegos/show.html.erb:11
+  [1m[36mRecomendacion Exists? (2.5ms)[0m  [1m[34mSELECT 1 AS one FROM "recomendaciones" WHERE "recomendaciones"."juego_id" = 32 LIMIT 1 /*action='show',application='Ucdigital',controller='juegos'*/[0m
+  ↳ app/views/juegos/show.html.erb:42
+  [1m[36mRecomendacion Load (0.3ms)[0m  [1m[34mSELECT "recomendaciones".* FROM "recomendaciones" WHERE "recomendaciones"."juego_id" = 32 ORDER BY "recomendaciones"."updated_at" DESC /*action='show',application='Ucdigital',controller='juegos'*/[0m
+  ↳ app/views/juegos/show.html.erb:44
+  [1m[36mRecomendacionItem Load (3.6ms)[0m  [1m[34mSELECT "recomendacion_items".* FROM "recomendacion_items" WHERE "recomendacion_items"."recomendacion_id" IN (234, 233, 232, 231, 230) /*action='show',application='Ucdigital',controller='juegos'*/[0m
+  ↳ app/views/juegos/show.html.erb:44
+  [1m[36mProducto Load (0.7ms)[0m  [1m[34mSELECT "productos".* FROM "productos" WHERE "productos"."id" IN (217, 194, 137, 282, 207, 238, 14, 283, 50, 44, 284, 55, 46, 285, 2, 27, 130, 286) /*action='show',application='Ucdigital',controller='juegos'*/[0m
+  ↳ app/views/juegos/show.html.erb:44
+  [1m[36mImportacionSteam Exists? (0.3ms)[0m  [1m[34mSELECT 1 AS one FROM "importaciones_steam" WHERE "importaciones_steam"."juego_id" = 32 LIMIT 1 /*action='show',application='Ucdigital',controller='juegos'*/[0m
+  ↳ app/views/juegos/show.html.erb:76
+  Rendered juegos/show.html.erb within layouts/application (Duration: 41.5ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 43.1ms | GC: 0.0ms)
+Completed 200 OK in 101ms (Views: 31.7ms | ActiveRecord: 26.8ms (9 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/personas/sign_in" for 127.0.0.1 at 2026-06-01 17:14:14 -0400
+Processing by Devise::SessionsController#new as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering devise/sessions/new.html.erb within layouts/application
+  Rendered devise/shared/_links.html.erb (Duration: 0.5ms | GC: 0.0ms)
+  Rendered devise/sessions/new.html.erb within layouts/application (Duration: 7.8ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 9.5ms | GC: 0.0ms)
+Completed 200 OK in 22ms (Views: 12.0ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started POST "/personas/auth/steam" for 127.0.0.1 at 2026-06-01 17:14:18 -0400
+Processing by Personas::OmniauthCallbacksController#failure as HTML
+  Parameters: {"authenticity_token" => "[FILTERED]"}
+Steam auth failure: authenticity_error
+Redirected to http://127.0.0.1:3000/personas/sign_in
+↳ app/controllers/personas/omniauth_callbacks_controller.rb:17:in 'Personas::OmniauthCallbacksController#failure'
+Completed 302 Found in 13ms (ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/personas/sign_in" for 127.0.0.1 at 2026-06-01 17:14:18 -0400
+Processing by Devise::SessionsController#new as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering devise/sessions/new.html.erb within layouts/application
+  Rendered devise/shared/_links.html.erb (Duration: 0.6ms | GC: 0.0ms)
+  Rendered devise/sessions/new.html.erb within layouts/application (Duration: 2.1ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 3.6ms | GC: 0.0ms)
+Completed 200 OK in 6ms (Views: 4.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+[dotenv] Set [36mSTEAM_WEB_API_KEY[0m, [36mSTEAM_API_KEY[0m, [36mAWS_ACCESS_KEY_ID[0m, [36mAWS_SECRET_ACCESS_KEY[0m, [36mAWS_REGION[0m, [36mAWS_BUCKET[0m
+[dotenv] Loaded [33m.env[0m
+  [1m[36mActiveRecord::SchemaMigration Load (2.9ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='Ucdigital'*/[0m
+Started GET "/" for 127.0.0.1 at 2026-06-01 17:31:11 -0400
+Processing by HomeController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering home/index.html.erb within layouts/application
+  Rendered home/index.html.erb within layouts/application (Duration: 1.4ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 8.9ms | GC: 0.0ms)
+Completed 200 OK in 15ms (Views: 10.6ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/productos" for 127.0.0.1 at 2026-06-01 17:31:13 -0400
+Processing by ProductosController#index as HTML
+  [1m[36mProducto Pluck (44.9ms)[0m  [1m[34mSELECT DISTINCT "productos"."categoria" FROM "productos" ORDER BY "productos"."categoria" ASC /*action='index',application='Ucdigital',controller='productos'*/[0m
+  ↳ app/controllers/productos_controller.rb:8:in 'ProductosController#index'
+  [1m[36mProducto Pluck (1.2ms)[0m  [1m[34mSELECT DISTINCT "productos"."estado_publicacion" FROM "productos" ORDER BY "productos"."estado_publicacion" ASC /*action='index',application='Ucdigital',controller='productos'*/[0m
+  ↳ app/controllers/productos_controller.rb:19:in 'ProductosController#index'
+  [1m[36mProducto Pluck (0.3ms)[0m  [1m[34mSELECT DISTINCT "productos"."condicion" FROM "productos" ORDER BY "productos"."condicion" ASC /*action='index',application='Ucdigital',controller='productos'*/[0m
+  ↳ app/controllers/productos_controller.rb:20:in 'ProductosController#index'
+  Rendering layout layouts/application.html.erb
+  Rendering productos/index.html.erb within layouts/application
+  [1m[36mProducto Load (7.5ms)[0m  [1m[34mSELECT "productos".* FROM "productos" WHERE "productos"."estado_publicacion" = 'activo' ORDER BY "productos"."created_at" DESC /*action='index',application='Ucdigital',controller='productos'*/[0m
+  ↳ app/views/productos/index.html.erb:69
+  [1m[36mPersona Load (3.8ms)[0m  [1m[34mSELECT "personas".* FROM "personas" WHERE "personas"."id" IN (3, 16, 15, 14, 13, 12, 11, 8, 7, 10, 9, 4, 1) /*action='index',application='Ucdigital',controller='productos'*/[0m
+  ↳ app/views/productos/index.html.erb:69
+  Rendered productos/index.html.erb within layouts/application (Duration: 39.8ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 40.7ms | GC: 0.0ms)
+Completed 200 OK in 106ms (Views: 30.3ms | ActiveRecord: 72.0ms (5 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/personas/sign_in" for 127.0.0.1 at 2026-06-01 17:31:15 -0400
+Processing by Devise::SessionsController#new as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering devise/sessions/new.html.erb within layouts/application
+  Rendered devise/shared/_links.html.erb (Duration: 1.8ms | GC: 0.0ms)
+  Rendered devise/sessions/new.html.erb within layouts/application (Duration: 6.4ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 7.5ms | GC: 0.0ms)
+Completed 200 OK in 16ms (Views: 11.3ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started POST "/personas/auth/steam" for 127.0.0.1 at 2026-06-01 17:31:19 -0400
+Processing by Personas::OmniauthCallbacksController#failure as HTML
+  Parameters: {"authenticity_token" => "[FILTERED]"}
+Steam auth failure: authenticity_error
+Redirected to http://127.0.0.1:3000/personas/sign_in
+↳ app/controllers/personas/omniauth_callbacks_controller.rb:18:in 'Personas::OmniauthCallbacksController#failure'
+Completed 302 Found in 4ms (ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/personas/sign_in" for 127.0.0.1 at 2026-06-01 17:31:19 -0400
+Processing by Devise::SessionsController#new as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering devise/sessions/new.html.erb within layouts/application
+  Rendered devise/shared/_links.html.erb (Duration: 0.7ms | GC: 0.0ms)
+  Rendered devise/sessions/new.html.erb within layouts/application (Duration: 2.1ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 3.3ms | GC: 0.0ms)
+Completed 200 OK in 6ms (Views: 3.9ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started POST "/personas/auth/steam" for 127.0.0.1 at 2026-06-01 17:31:46 -0400
+Processing by Personas::OmniauthCallbacksController#failure as HTML
+  Parameters: {"authenticity_token" => "[FILTERED]"}
+Steam auth failure: authenticity_error
+Redirected to http://127.0.0.1:3000/personas/sign_in
+↳ app/controllers/personas/omniauth_callbacks_controller.rb:18:in 'Personas::OmniauthCallbacksController#failure'
+Completed 302 Found in 17ms (ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/personas/sign_in" for 127.0.0.1 at 2026-06-01 17:31:46 -0400
+Processing by Devise::SessionsController#new as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering devise/sessions/new.html.erb within layouts/application
+  Rendered devise/shared/_links.html.erb (Duration: 0.5ms | GC: 0.0ms)
+  Rendered devise/sessions/new.html.erb within layouts/application (Duration: 2.3ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 3.6ms | GC: 0.0ms)
+Completed 200 OK in 7ms (Views: 4.5ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+

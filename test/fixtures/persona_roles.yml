@@ -1,0 +1,13 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  persona: one
+  role: cliente
+
+two:
+  persona: two
+  role: vendedor
+
+three:
+  persona: three
+  role: administrador

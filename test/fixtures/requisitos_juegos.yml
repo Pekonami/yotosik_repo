@@ -1,0 +1,23 @@
+minecraft_minimos:
+  juego_id: <%= ActiveRecord::FixtureSet.identify(:minecraft) %>
+  preset: Bajo
+  resolucion: 1280x720
+  fps_objetivo: 30
+  created_at: <%= Time.current %>
+  updated_at: <%= Time.current %>
+
+minecraft_recomendados:
+  juego_id: <%= ActiveRecord::FixtureSet.identify(:minecraft) %>
+  preset: Alto
+  resolucion: 1920x1080
+  fps_objetivo: 60
+  created_at: <%= Time.current %>
+  updated_at: <%= Time.current %>
+
+elden_ring_minimos:
+  juego_id: <%= ActiveRecord::FixtureSet.identify(:elden_ring) %>
+  preset: Medio
+  resolucion: 1920x1080
+  fps_objetivo: 30
+  created_at: <%= Time.current %>
+  updated_at: <%= Time.current %>

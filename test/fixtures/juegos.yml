@@ -1,0 +1,9 @@
+minecraft:
+  nombre: Minecraft
+  genero: Sandbox
+  steam_app_id: 12345
+
+elden_ring:
+  nombre: Elden Ring
+  genero: RPG
+  steam_app_id: 67890

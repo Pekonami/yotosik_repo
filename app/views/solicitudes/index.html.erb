@@ -1,0 +1,31 @@
+<section class="catalog-page">
+  <h1>Mis solicitudes de compra</h1>
+  <p>Revisa el estado de todas las solicitudes que has realizado.</p>
+
+  <% if @solicitudes.any? %>
+    <div class="grid-list">
+      <% @solicitudes.each do |solicitud| %>
+        <article class="catalog-card">
+          <h2>Orden <%= solicitud.numero_orden.presence || "Sin numero" %></h2>
+          <p><strong>Estado:</strong> <%= solicitud.estado %></p>
+          <p><strong>Fecha:</strong> <%= l(solicitud.fecha || solicitud.created_at, format: :short) %></p>
+          <p><strong>Metodo de entrega:</strong> <%= solicitud.metodo_entrega %></p>
+          <p><strong>Direccion:</strong> <%= solicitud.direccion.presence || "No aplica" %></p>
+          <p><strong>Total:</strong> $<%= solicitud.total %></p>
+
+          <p style="margin-top: 0.9rem;"><strong>Productos solicitados:</strong></p>
+          <ul>
+            <% solicitud.detalle_compras.each do |detalle| %>
+              <li>
+                <%= link_to detalle.producto.nombre, producto_path(detalle.producto) %>
+                - <%= detalle.cantidad %> x $<%= detalle.precio_unitario %>
+              </li>
+            <% end %>
+          </ul>
+        </article>
+      <% end %>
+    </div>
+  <% else %>
+    <p>Aun no has realizado solicitudes de compra.</p>
+  <% end %>
+</section>

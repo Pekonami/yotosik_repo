@@ -1,0 +1,40 @@
+<section class="catalog-page">
+  <div class="catalog-card admin-reclamos-card">
+    <h1>Panel de Administracion</h1>
+    <p class="landing-auth__subtitle">Gestiona reclamos, productos, usuarios y juegos desde un solo lugar.</p>
+
+    <div class="grid-list admin-dashboard-grid">
+      <article class="catalog-card">
+        <h3>Reclamos</h3>
+        <p><strong>Pendientes:</strong> <%= @stats[:reclamos_pendientes] %></p>
+        <div class="landing-auth__actions">
+          <%= link_to "Administrar reclamos", admin_reclamos_path, class: "btn btn--primary" %>
+        </div>
+      </article>
+
+      <article class="catalog-card">
+        <h3>Productos</h3>
+        <p><strong>Activos:</strong> <%= @stats[:productos_activos] %></p>
+        <div class="landing-auth__actions">
+          <%= link_to "Administrar productos", admin_productos_path, class: "btn btn--primary" %>
+        </div>
+      </article>
+
+      <article class="catalog-card">
+        <h3>Usuarios</h3>
+        <p><strong>Total:</strong> <%= @stats[:usuarios_totales] %></p>
+        <div class="landing-auth__actions">
+          <%= link_to "Administrar usuarios", admin_personas_path, class: "btn btn--primary" %>
+        </div>
+      </article>
+
+      <article class="catalog-card">
+        <h3>Juegos</h3>
+        <p><strong>Total:</strong> <%= @stats[:juegos_totales] %></p>
+        <div class="landing-auth__actions">
+          <%= link_to "Administrar juegos", admin_juegos_path, class: "btn btn--primary" %>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>

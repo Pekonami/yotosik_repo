@@ -1,0 +1,51 @@
+<section class="chat-container">
+  <div class="chat-header">
+    <div>
+      <% otro = @conversacion.comprador_id == current_persona.id ? @conversacion.vendedor : @conversacion.comprador %>
+      <h1><%= otro.username.presence || otro.email %></h1>
+      <% if @conversacion.producto.present? %>
+        <p class="chat-header__producto"><%= link_to @conversacion.producto.nombre, producto_path(@conversacion.producto) %></p>
+      <% end %>
+      <% if @conversacion.carrito_compra.present? %>
+        <p class="chat-header__producto">Estado del envio: <%= @conversacion.carrito_compra.estado %></p>
+        <p class="chat-header__producto">Metodo de entrega: <%= @conversacion.carrito_compra.metodo_entrega %></p>
+      <% end %>
+    </div>
+  </div>
+
+  <%# Seller rating block %>
+  <div class="seller-rating-block">
+    <% vendedor = @conversacion.vendedor %>
+    <div class="seller-average">
+      <strong>Vendedor:</strong> <%= vendedor.username.presence || vendedor.email %>
+      <% if vendedor.resenas_recibidas.any? %>
+        <span class="seller-average-score">Promedio: <%= number_with_precision(vendedor.promedio_calificacion_vendedor, precision: 1) %> / 5</span>
+      <% else %>
+        <p class="seller-no-ratings">Sin calificaciones</p>
+      <% end %>
+      <%= link_to "Calificaciones", perfil_calificaciones_path(vendedor.username), class: "btn btn--secondary btn--sm" %>
+    </div>
+  </div>
+<%= turbo_stream_from [@conversacion, "mensajes", current_persona.id] %>
+  <div class="chat-messages" id="conversacion_<%= @conversacion.id %>_mensajes">
+    <div class="chat-empty">
+      <p>Aun no hay mensajes en esta conversacion.</p>
+    </div>
+    <%= render partial: "mensajes/mensaje",
+               collection: @mensajes,
+               as: :mensaje,
+               locals: { viewer_id: current_persona.id } %>
+  </div>
+
+  <div class="chat-input-area">
+    <% if @mensaje.errors.any? %>
+      <div class="flash alert">No se pudo enviar el mensaje.</div>
+    <% end %>
+    <%= form_with model: [@conversacion, @mensaje], local: true, class: "chat-form" do |f| %>
+      <div class="chat-input-wrapper">
+        <%= f.text_area :contenido, class: "chat-input", placeholder: "Escribe un mensaje...", rows: 1 %>
+        <%= f.submit "Enviar", class: "btn btn--primary chat-send-btn" %>
+      </div>
+    <% end %>
+  </div>
+</section>

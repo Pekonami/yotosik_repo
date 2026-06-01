@@ -1,0 +1,41 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+# This model initially had no columns defined. If you add columns to the
+# model remove the "{}" from the fixture names and add the columns immediately
+# below each fixture, per the syntax in the comments below
+#
+one:
+  nombres: Juan
+  apellidos: Perez
+  username: juan123
+  email: juan@test.com
+  password_digest: <%= BCrypt::Password.create('password123') %>
+  correo_electronico: juan@test.com
+  numero_telefonico: "+56912345678"
+  estado_vendedor: "no_vendedor"
+  direccion: "Av. Alameda 102, Santiago"
+  rut: "14234113-1"
+
+two:
+  nombres: Maria
+  apellidos: Gonzalez
+  username: maria123
+  email: maria@test.com
+  password_digest: <%= BCrypt::Password.create('password456') %>
+  correo_electronico: maria@test.com
+  numero_telefonico: "+56987654321"
+  estado_vendedor: "habilitado"
+  direccion: "Av. Alameda 104, Santiago"
+  rut: "8549568-2"
+
+three:
+  nombres: Alex
+  apellidos: Rojas
+  username: alex123
+  email: alex@test.com
+  password_digest: <%= BCrypt::Password.create('password789') %>
+  correo_electronico: alex@test.com
+  numero_telefonico: "+56912348765"
+  estado_vendedor: "habilitado"
+  direccion: "Av. Alameda 103, Santiago"
+  rut: "10249069-k"

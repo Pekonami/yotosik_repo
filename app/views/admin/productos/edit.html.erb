@@ -1,0 +1,55 @@
+<section class="landing-auth">
+  <div class="landing-auth__card">
+    <h1 class="landing-auth__title">Editar producto #<%= @producto.id %></h1>
+
+    <% if @producto.errors.any? %>
+      <div class="flash alert">
+        <ul>
+          <% @producto.errors.full_messages.each do |msg| %>
+            <li><%= msg %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <%= form_with model: [:admin, @producto], local: true, html: { class: "app-reclamo-form" } do |f| %>
+      <div>
+        <%= f.label :nombre %>
+        <%= f.text_field :nombre %>
+      </div>
+      <div>
+        <%= f.label :descripcion %>
+        <%= f.text_area :descripcion, rows: 4 %>
+      </div>
+      <div>
+        <%= f.label :categoria %>
+        <%= f.text_field :categoria %>
+      </div>
+      <div>
+        <%= f.label :marca %>
+        <%= f.text_field :marca %>
+      </div>
+      <div>
+        <%= f.label :precio %>
+        <%= f.number_field :precio, min: 0 %>
+      </div>
+      <div>
+        <%= f.label :stock %>
+        <%= f.number_field :stock, min: 0 %>
+      </div>
+      <div>
+        <%= f.label :condicion %>
+        <%= f.select :condicion, ["nuevo", "usado", "reacondicionado"] %>
+      </div>
+      <div>
+        <%= f.label :estado_publicacion %>
+        <%= f.select :estado_publicacion, ["activo", "inactivo"] %>
+      </div>
+
+      <div class="landing-auth__actions">
+        <%= f.submit "Guardar cambios", class: "btn btn--primary" %>
+        <%= link_to "Cancelar", admin_productos_path, class: "btn btn--secondary" %>
+      </div>
+    <% end %>
+  </div>
+</section>

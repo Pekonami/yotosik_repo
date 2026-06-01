@@ -1,0 +1,39 @@
+<section class="landing-auth">
+  <div class="landing-auth__card">
+    <h1 class="landing-auth__title">Gestion de usuario #<%= @persona.id %></h1>
+    <p class="landing-auth__subtitle">
+      <strong><%= @persona.username %></strong> - <%= @persona.correo_electronico %>
+    </p>
+
+    <% if @persona.errors.any? %>
+      <div class="flash alert">
+        <ul>
+          <% @persona.errors.full_messages.each do |msg| %>
+            <li><%= msg %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <%= form_with model: [:admin, @persona], local: true, html: { class: "app-reclamo-form" } do |f| %>
+      <div>
+        <%= f.label :estado_vendedor %>
+        <%= f.select :estado_vendedor, ["no_vendedor", "pendiente", "habilitado", "rechazado"] %>
+      </div>
+
+      <div>
+        <label>Roles</label>
+        <div class="pill-list admin-role-list">
+          <%= f.collection_check_boxes :role_ids, @roles, :id, :nombre_rol do |cb| %>
+            <label class="pill admin-role-pill"><%= cb.check_box(class: "admin-role-checkbox") %> <%= cb.text %></label>
+          <% end %>
+        </div>
+      </div>
+
+      <div class="landing-auth__actions">
+        <%= f.submit "Guardar cambios", class: "btn btn--primary" %>
+        <%= link_to "Cancelar", admin_personas_path, class: "btn btn--secondary" %>
+      </div>
+    <% end %>
+  </div>
+</section>

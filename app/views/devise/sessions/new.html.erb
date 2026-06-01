@@ -1,0 +1,34 @@
+<section class="landing-auth">
+  <div class="landing-auth__card">
+    <p class="landing-auth__eyebrow">Acceso</p>
+    <h1 class="landing-auth__title">Iniciar sesión</h1>
+    <p class="landing-auth__subtitle">Ingresa con tu correo y contraseña para continuar.</p>
+
+    <%= form_for(resource, as: resource_name, url: session_path(resource_name)) do |f| %>
+      <div class="field">
+        <p><%= f.label :email, "Correo electrónico" %></p>
+        <p><%= f.email_field :email, autofocus: true, autocomplete: "email" %></p>
+      </div>
+
+      <div class="field">
+        <p><%= f.label :password, "Contraseña" %></p>
+        <p><%= f.password_field :password, autocomplete: "current-password" %></p>
+      </div>
+
+      <% if devise_mapping.rememberable? %>
+        <div class="field-remember">
+          <%= f.check_box :remember_me %>
+          <%= f.label :remember_me, "Recordarme?" %>
+        </div>
+      <% end %>
+
+      <div class="landing-auth__actions">
+        <%= f.submit "Ingresar", class: "btn btn--primary" %>
+      </div>
+    <% end %>
+
+    <hr class="landing-auth__divider">
+    <p class="landing-auth__menu-title">Ayuda de acceso</p>
+    <%= render "devise/shared/links" %>
+  </div>
+</section>

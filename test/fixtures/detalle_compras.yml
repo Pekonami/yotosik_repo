@@ -1,0 +1,19 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+detalle_1:
+  carrito_compra: compra_juan
+  producto: macbook_air
+  cantidad: 1
+  precio_unitario: 1200000
+
+detalle_2:
+  carrito_compra: compra_maria
+  producto: thinkpad_x1
+  cantidad: 1
+  precio_unitario: 950000
+
+detalle_3:
+  carrito_compra: compra_juan
+  producto: hp_monitor
+  cantidad: 2
+  precio_unitario: 150000

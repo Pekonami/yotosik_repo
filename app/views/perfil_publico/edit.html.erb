@@ -1,0 +1,52 @@
+<section class="landing-auth">
+  <div class="landing-auth__card">
+    <p class="landing-auth__eyebrow">Perfil</p>
+    <h1 class="landing-auth__title">Editar perfil</h1>
+    <p class="landing-auth__subtitle">
+      Estos datos serán visibles para otros usuarios.
+    </p>
+
+    <%= form_with model: @persona, url: perfil_publico_path, method: :patch, local: true do |f| %>
+      <% if @persona.errors.any? %>
+        <div class="landing-auth__welcome">
+          <strong>Corrige los siguientes errores:</strong>
+          <ul>
+            <% @persona.errors.full_messages.each do |msg| %>
+              <li><%= msg %></li>
+            <% end %>
+          </ul>
+        </div>
+      <% end %>
+
+      <div class="field">
+        <p><%= f.label :imagen_perfil, "Foto de perfil" %></p>
+        <% if @persona.imagen_perfil.attached? %>
+          <p><%= image_tag @persona.imagen_perfil, alt: "Foto actual de perfil", style: "max-width: 180px; max-height: 180px; object-fit: cover; border-radius: 999px;" %></p>
+        <% end %>
+        <p><%= f.file_field :imagen_perfil, accept: "image/png,image/jpeg,image/webp" %></p>
+        <p class="muted">Formatos permitidos: PNG, JPG/JPEG, WEBP. Maximo 5MB.</p>
+      </div>
+
+      <div class="field">
+        <p><%= f.label :ciudad, "Ciudad" %></p>
+        <p><%= f.text_field :ciudad %></p>
+      </div>
+
+      <div class="field">
+        <p><%= f.label :sitio_web, "Sitio web" %></p>
+        <p><%= f.url_field :sitio_web, placeholder: "https://tu-sitio.com" %></p>
+      </div>
+
+      <div class="field">
+        <p><%= f.label :biografia, "Biografía" %></p>
+        <p><%= f.text_area :biografia, rows: 6, maxlength: 500 %></p>
+      </div>
+
+      <div class="landing-auth__actions">
+        <%= f.submit "Guardar perfil", class: "btn btn--primary" %>
+        <%= link_to "Ver perfil", perfil_publico_path(@persona.username), class: "btn btn--secondary" %>
+        <%= link_to "Volver", root_path, class: "btn btn--secondary" %>
+      </div>
+    <% end %>
+  </div>
+</section>

@@ -1,0 +1,14 @@
+<article class="review-card">
+  <div class="review-header">
+    <strong><%= resena.titulo.presence || "Sin título" %></strong>
+    <span class="review-rating">★ <%= resena.calificacion %>/5</span>
+  </div>
+  <div class="review-meta">
+    Por <%= link_to resena.comprador.username, perfil_publico_path(resena.comprador.username) rescue resena.comprador.username %>
+    - <%= time_ago_in_words(resena.created_at) %> atrás
+  </div>
+  <p class="review-body"><%= simple_format(resena.comentario) %></p>
+  <% if persona_signed_in? && (current_persona == resena.comprador || current_persona.administrador?) %>
+    <%= button_to "Eliminar", "/productos/#{resena.producto_id}/resenas_producto/#{resena.id}", method: :delete, data: { confirm: "¿Eliminar reseña?" }, class: "btn btn--danger btn--xs" %>
+  <% end %>
+</article>

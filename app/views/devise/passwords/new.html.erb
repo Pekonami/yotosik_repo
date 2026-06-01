@@ -1,0 +1,26 @@
+<section class="landing-auth">
+  <div class="landing-auth__card">
+    <p class="landing-auth__eyebrow">Recuperación</p>
+    <h1 class="landing-auth__title">Recuperar contraseña</h1>
+    <p class="landing-auth__subtitle">
+      Se te enviará un enlace para restablecer tu contraseña.
+    </p>
+
+    <%= form_for(resource, as: resource_name, url: password_path(resource_name), html: { method: :post }) do |f| %>
+      <%= render "devise/shared/error_messages", resource: resource %>
+
+      <div class="field">
+        <p><%= f.label :email, "Correo electrónico" %></p>
+        <p><%= f.email_field :email, autofocus: true, autocomplete: "email" %></p>
+      </div>
+
+      <div class="landing-auth__actions">
+        <%= f.submit "Enviar instrucciones", class: "btn btn--primary" %>
+      </div>
+    <% end %>
+
+    <hr class="landing-auth__divider">
+    <p class="landing-auth__menu-title">Volver</p>
+    <%= render "devise/shared/links" %>
+  </div>
+</section>

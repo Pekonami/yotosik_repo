@@ -1,0 +1,21 @@
+# 
+es:
+  activerecord:
+    models:
+      persona: "Usuario"
+    attributes:
+      persona:
+        email: "Correo electrónico"
+        password: "Contraseña"
+        password_confirmation: "Confirmacion de contraseña"
+        numero_telefonico: "Numero telefónico"
+  errors:
+    format: "%{attribute} %{message}"
+  time:
+    formats:
+      time: "%H:%M"
+  reclamos:
+    created: "Reclamo creado correctamente."
+    updated: "Reclamo actualizado correctamente."
+    forbidden: "No tienes permiso para ver este reclamo."
+    admin_required: "Se requiere rol de administrador."

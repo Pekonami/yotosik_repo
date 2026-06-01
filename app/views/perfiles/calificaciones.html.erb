@@ -1,0 +1,65 @@
+<div class="profile-section">
+  <div class="profile-header-back">
+    <%= link_to "← Volver", :back, class: "btn btn--secondary" %>
+  </div>
+  
+  <div class="ratings-section">
+    <h1>Calificaciones de <%= link_to @persona.username.presence || @persona.email, perfil_publico_path(@persona.username) %></h1>
+    
+    <div class="ratings-summary-card seller-rating-card">
+      <div class="seller-rating-card__header">
+        <div>
+          <h2 class="seller-rating-card__title">Calificación del vendedor</h2>
+        </div>
+        <div class="seller-rating-card__badge">
+          <span class="rating-score">
+            <span class="score-value"><%= number_with_precision(@persona.promedio_calificacion_vendedor, precision: 1) %></span>
+            <span class="score-label">/ 5</span>
+          </span>
+        </div>
+      </div>
+      <p class="seller-rating-card__text">
+        <% if @persona.resenas_recibidas.any? %>
+          Basado en <strong><%= @persona.resenas_recibidas.count %></strong> calificaciones recibidas.
+        <% else %>
+          Sin calificaciones todavía.
+        <% end %>
+      </p>
+    </div>
+
+    <div class="ratings-list">
+      <% if @persona.resenas_recibidas.any? %>
+        <%= render partial: 'resenas_vendedor/resena_vendedor', collection: @persona.resenas_recibidas.order(created_at: :desc), as: :resena, locals: { show_delete: true } %>
+      <% else %>
+        <p class="empty-state">Sin calificaciones</p>
+      <% end %>
+    </div>
+
+    <% if persona_signed_in? && current_persona.id != @persona.id %>
+      <% if @conversacion_para_calificar.present? %>
+        <div class="seller-review-form">
+          <h3>Calificar al vendedor</h3>
+          <%= form_with scope: :resena_vendedor, url: "/conversaciones/#{@conversacion_para_calificar.id}/resenas_vendedor", local: true do |f| %>
+            <div class="field">
+              <%= f.label :calificacion, "Calificación (1-5)" %>
+              <%= f.select :calificacion, options_for_select((1..5).map { |n| [n, n] }), {}, class: "form-control" %>
+            </div>
+            <div class="field">
+              <%= f.label :titulo %>
+              <%= f.text_field :titulo, class: "form-control" %>
+            </div>
+            <div class="field">
+              <%= f.label :comentario %>
+              <%= f.text_area :comentario, class: "form-control", rows: 3 %>
+            </div>
+            <div class="actions">
+              <%= f.submit "Enviar calificación", class: "btn btn--primary" %>
+            </div>
+          <% end %>
+        </div>
+      <% else %>
+        <p class="empty-state">Debes iniciar una conversación con este vendedor para poder calificarlo.</p>
+      <% end %>
+    <% end %>
+  </div>
+</div>

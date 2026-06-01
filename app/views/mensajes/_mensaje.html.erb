@@ -1,0 +1,7 @@
+<% es_propio = mensaje.emisor_id == viewer_id %>
+<div class="chat-message <%= es_propio ? 'chat-message--propio' : 'chat-message--otro' %>">
+  <div class="chat-bubble">
+    <p><%= mensaje.contenido %></p>
+    <span class="chat-time"><%= l(mensaje.created_at, format: :time) %></span>
+  </div>
+</div>

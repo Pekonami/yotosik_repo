@@ -1,0 +1,13 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+cliente:
+  nombre_rol: cliente
+
+vendedor:
+  nombre_rol: vendedor
+
+administrador:
+  nombre_rol: administrador
+

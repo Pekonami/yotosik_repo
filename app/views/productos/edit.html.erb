@@ -1,0 +1,62 @@
+<section class="catalog-page">
+  <h1>Editar producto</h1>
+
+  <article class="catalog-card">
+    <%= form_with model: @producto, local: true do |f| %>
+      <% if @producto.errors.any? %>
+        <div class="field">
+          <p><strong>No se pudo actualizar el producto:</strong></p>
+          <ul>
+            <% @producto.errors.full_messages.each do |mensaje| %>
+              <li><%= mensaje %></li>
+            <% end %>
+          </ul>
+        </div>
+      <% end %>
+
+      <div class="field">
+        <p><%= f.text_field :nombre, placeholder: "Nombre" %></p>
+      </div>
+      <div class="field">
+        <p><%= f.text_area :descripcion, placeholder: "Descripcion", rows: 3 %></p>
+      </div>
+      <div class="field">
+        <p><%= f.select :categoria,
+                        options_for_select(@categorias_disponibles, @producto.categoria),
+                        { include_blank: "Selecciona categoria" } %></p>
+      </div>
+      <div class="field">
+        <p><%= f.text_field :marca, placeholder: "Marca" %></p>
+      </div>
+      <div class="field">
+        <p><%= f.select :condicion,
+                        options_for_select(@condiciones, @producto.condicion),
+                        { include_blank: "Selecciona condicion" } %></p>
+      </div>
+      <div class="field">
+        <p><%= f.select :estado_publicacion,
+                        options_for_select(@estados_publicacion, @producto.estado_publicacion),
+                        { include_blank: "Selecciona estado" } %></p>
+      </div>
+      <div class="field">
+        <p><%= f.number_field :precio, min: 1, placeholder: "Precio" %></p>
+      </div>
+      <div class="field">
+        <p><%= f.number_field :stock, min: 0, placeholder: "Stock" %></p>
+      </div>
+      <div class="field">
+        <p><%= f.label :imagen, "Imagen del producto" %></p>
+        <% if @producto.imagen.attached? %>
+          <p><%= image_tag @producto.imagen, alt: "Imagen actual de #{@producto.nombre}", style: "max-width: 220px; max-height: 160px; object-fit: cover; border-radius: 8px;" %></p>
+        <% end %>
+        <p><%= f.file_field :imagen, accept: "image/png,image/jpeg,image/webp" %></p>
+        <p class="muted">Subir una nueva imagen reemplaza la actual. Maximo 5MB.</p>
+      </div>
+
+      <div class="landing-auth__actions" style="margin-top: 0.9rem;">
+        <%= f.submit "Guardar cambios", class: "btn btn--primary" %>
+        <%= link_to "Volver", menu_vendedor_path, class: "btn btn--secondary" %>
+      </div>
+    <% end %>
+  </article>
+</section>

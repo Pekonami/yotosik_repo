@@ -1,0 +1,77 @@
+<section class="catalog-page">
+  <div class="catalog-card admin-reclamo-card">
+    <div class="landing-auth__actions">
+      <%= link_to "Volver", admin_reclamos_path, class: "btn btn--secondary" %>
+    </div>
+
+    <h1>Reclamo #<%= @reclamo.id %></h1>
+
+    <div class="admin-reclamo-grid">
+      <p><strong>Titulo:</strong> <%= @reclamo.titulo %></p>
+      <p><strong>Tipo:</strong> <%= @reclamo.tipo.capitalize %></p>
+      <p><strong>Categoria:</strong> <%= @reclamo.categoria.to_s.tr("_", " ") %></p>
+      <p><strong>Reclamante:</strong> <%= @reclamo.reclamante&.username %></p>
+      <p><strong>Estado actual:</strong> <%= @reclamo.estado.capitalize %></p>
+      <p><strong>Prioridad actual:</strong> <%= @reclamo.prioridad.capitalize %></p>
+    </div>
+
+    <% if @reclamo.vendedor.present? %>
+      <p><strong>Vendedor:</strong> <%= @reclamo.vendedor.username %></p>
+    <% end %>
+
+    <hr class="landing-auth__divider">
+
+    <h3>Descripcion</h3>
+    <p><%= simple_format(@reclamo.descripcion) %></p>
+
+    <% if @reclamo.evidencias_urls.present? && @reclamo.evidencias_urls.any? %>
+      <hr class="landing-auth__divider">
+      <h3>Evidencias</h3>
+      <ul>
+        <% @reclamo.evidencias_urls.each do |url| %>
+          <li><%= link_to url, url, target: "_blank", rel: "noopener" %></li>
+        <% end %>
+      </ul>
+    <% end %>
+
+    <hr class="landing-auth__divider">
+
+    <h3>Acciones</h3>
+
+    <% if @reclamo.errors.any? %>
+      <div class="flash-wrapper alert">
+        <ul>
+          <% @reclamo.errors.full_messages.each do |message| %>
+            <li><%= message %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <%= form_with model: [:admin, @reclamo], method: :patch, local: true, html: { class: "app-reclamo-form" } do |f| %>
+      <div class="form-row">
+        <%= f.label :estado %>
+        <%= f.select :estado, Reclamo::ESTADOS.map { |e| [e.capitalize, e] } %>
+      </div>
+
+      <div class="form-row">
+        <%= f.label :prioridad %>
+        <%= f.select :prioridad, Reclamo::PRIORIDADES.map { |p| [p.capitalize, p] } %>
+      </div>
+
+      <div class="form-row">
+        <%= f.label :resolucion %>
+        <%= f.select :resolucion, Reclamo::RESOLUCIONES.map { |r| [r.capitalize, r] }, include_blank: "Sin resolucion" %>
+      </div>
+
+      <div class="form-row">
+        <%= f.label :resultado_revision, "Resultado revisión" %>
+        <%= f.text_area :resultado_investigacion, rows: 3 %>
+      </div>
+
+      <div class="landing-auth__actions">
+        <%= f.submit "Guardar cambios", class: "btn btn--primary" %>
+      </div>
+    <% end %>
+  </div>
+</section>

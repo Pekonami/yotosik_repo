@@ -1,0 +1,51 @@
+<section class="catalog-page">
+  <h1>Mi carrito</h1>
+
+  <% if @items.any? %>
+    <div class="grid-list">
+      <% @items.each do |item| %>
+        <article class="catalog-card">
+          <h3><%= link_to item.producto.nombre, producto_path(item.producto) %></h3>
+          <p><strong>Precio unitario:</strong> $<%= item.precio_unitario %></p>
+          <p><strong>Stock disponible:</strong> <%= item.producto.stock %></p>
+          <p><strong>Subtotal:</strong> $<%= item.precio_unitario.to_i * item.cantidad %></p>
+
+          <div class="catalog-filters">
+            <%= form_with url: carrito_item_path(item), method: :patch, local: true do |f| %>
+              <label>
+                Cantidad
+                <%= number_field_tag :cantidad, item.cantidad, min: 1, max: item.producto.stock %>
+              </label>
+              <%= f.submit "Actualizar", class: "btn btn--secondary" %>
+            <% end %>
+
+            <%= button_to "Quitar", carrito_item_path(item), method: :delete, class: "btn btn--danger" %>
+          </div>
+        </article>
+      <% end %>
+    </div>
+
+    <section class="catalog-card" style="margin-top: 1rem;">
+      <h2>Solicitar compra</h2>
+      <p><strong>Subtotal actual:</strong> $<%= @subtotal %></p>
+
+      <%= form_with url: solicitar_compra_carrito_path, method: :post, local: true, class: "catalog-filters" do %>
+        <label>
+          Metodo de entrega
+          <%= select_tag :metodo_entrega, options_for_select([["Retiro", "retiro"], ["Despacho", "despacho"]], "retiro") %>
+        </label>
+
+        <label>
+          Direccion (si aplica)
+          <%= text_field_tag :direccion, current_persona.direccion, placeholder: "Direccion para despacho" %>
+        </label>
+
+        <%= submit_tag "Crear solicitud de compra", class: "btn btn--primary" %>
+      <% end %>
+      <p>Antes de crear la solicitud se valida stock y se bloquea el duplicado de solicitudes recientes iguales.</p>
+    </section>
+  <% else %>
+    <p>Tu carrito esta vacio.</p>
+    <p><%= link_to "Ir al catalogo", productos_path, class: "btn btn--secondary" %></p>
+  <% end %>
+</section>

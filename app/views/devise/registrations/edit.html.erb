@@ -1,0 +1,126 @@
+<section class="landing-auth">
+  <div class="landing-auth__card">
+    <p class="landing-auth__eyebrow">Perfil</p>
+    <h1 class="landing-auth__title">Editar cuenta</h1>
+    <p class="landing-auth__subtitle">
+      Actualiza tu información personal.
+    </p>
+
+    <%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { method: :put }) do |f| %>
+      <%= render "devise/shared/error_messages", resource: resource %>
+
+      <div class="field">
+        <p><%= f.label :nombres, "Nombres" %></p>
+        <p><%= f.text_field :nombres, autofocus: true %></p>
+      </div>
+
+      <div class="field">
+        <p><%= f.label :apellidos, "Apellidos" %></p>
+        <p><%= f.text_field :apellidos %></p>
+      </div>
+
+      <div class="field">
+        <p><%= f.label :username, "Nombre de usuario" %></p>
+        <p><%= f.text_field :username %></p>
+      </div>
+
+      <div class="field">
+        <p><%= f.label :correo_electronico, "Correo electrónico" %></p>
+        <p><%= f.email_field :correo_electronico, autocomplete: "email" %></p>
+      </div>
+
+      <div class="field">
+        <p><%= f.label :numero_telefonico, "Teléfono" %></p>
+        <p><%= f.text_field :numero_telefonico %></p>
+      </div>
+
+      <div class="field">
+        <p><%= f.label :direccion, "Dirección" %></p>
+        <p><%= f.text_field :direccion %></p>
+      </div>
+
+      <div class="field">
+        <p><%= f.label :rut, "RUT" %></p>
+        <p><%= f.text_field :rut %></p>
+      </div>
+
+      <div class="field">
+        <p><%= f.label :ciudad, "Ciudad" %></p>
+        <p><%= f.text_field :ciudad %></p>
+      </div>
+
+      <div class="field">
+        <p><%= f.label :sitio_web, "Sitio web" %></p>
+        <p><%= f.url_field :sitio_web, placeholder: "https://tu-sitio.com" %></p>
+      </div>
+
+      <div class="field">
+        <p><%= f.label :imagen_perfil, "Foto de perfil" %></p>
+        <% if resource.imagen_perfil.attached? && resource.imagen_perfil.blob.persisted? %>
+          <p><%= image_tag resource.imagen_perfil, alt: "Foto actual de perfil", style: "max-width: 180px; max-height: 180px; object-fit: cover; border-radius: 999px;" %></p>
+        <% end %>
+        <p><%= f.file_field :imagen_perfil, accept: "image/png,image/jpeg,image/webp" %></p>
+        <p class="muted">Formatos permitidos: PNG, JPG/JPEG, WEBP. Maximo 5MB.</p>
+      </div>
+
+      <div class="field">
+        <p><%= f.label :biografia, "Biografía" %></p>
+        <p><%= f.text_area :biografia, rows: 6, maxlength: 500 %></p>
+      </div>
+
+
+      <% if devise_mapping.confirmable? && resource.pending_reconfirmation? %>
+        <p class="landing-auth__welcome">
+          Actualmente esperando confirmación para: <strong><%= resource.unconfirmed_email %></strong>
+        </p>
+      <% end %>
+
+      <hr class="landing-auth__divider">
+
+      <div class="field">
+        <p>
+          <%= f.label :password, "Nueva contraseña" %>
+          <em>(dejala en blanco si no quieres cambiarla)</em>
+        </p>
+        <p><%= f.password_field :password, autocomplete: "new-password" %></p>
+      </div>
+
+      <div class="field"> 
+        <p><%= f.label :password_confirmation, "Confirmar contraseña" %></p>
+        <p><%= f.password_field :password_confirmation, autocomplete: "new-password" %></p>
+        <% if @minimum_password_length %>
+          <p><em>Largo minimo: <%= @minimum_password_length %> caracteres</em></p>
+        <% end %>      
+        </div>
+      <hr class="landing-auth__divider">
+      <p class="landing-auth__menu-title">Guardar cambios</p>
+      <div class="field">
+        <p>
+          <%= f.label :current_password, "Contraseña actual" %>
+          <em>(necesaria para confirmar cambios)</em>
+        </p>
+        <p><%= f.password_field :current_password, autocomplete: "current-password" %></p>
+      </div>
+
+      <div class="landing-auth__actions">
+        <%= f.submit "Actualizar cuenta", class: "btn btn--primary" %>
+        <%= link_to "Ver mi perfil publico",
+              perfil_publico_path(resource.username),
+              class: "btn btn--secondary" %>
+      </div>
+    <% end %>
+
+    <hr class="landing-auth__divider">
+    <p class="landing-auth__menu-title">Zona de riesgo</p>
+    <div class="landing-auth__actions">
+      <%= button_to "Eliminar mi cuenta",
+                    registration_path(resource_name),
+                    data: { turbo_confirm: "Estás seguro?" },
+                    method: :delete,
+                    class: "btn btn--danger" %>
+      <%= link_to "Volver al inicio", root_path, class: "btn btn--secondary" %>
+    </div>
+    
+
+  </div>
+</section>

@@ -1,0 +1,36 @@
+carrito_activo:
+  persona: one
+  tipo: carrito
+  estado: activo
+  metodo_entrega: retiro
+  costo_envio: 0
+  total: 0
+  direccion: Santiago
+  created_at: <%= Time.current %>
+  updated_at: <%= Time.current %>
+
+compra_juan:
+  persona: one
+  tipo: compra
+  estado: pendiente
+  metodo_entrega: retiro
+  costo_envio: 0
+  total: 1500000
+  numero_orden: ORD-TEST-0001
+  fecha: <%= Time.current %>
+  direccion: Santiago
+  created_at: <%= Time.current %>
+  updated_at: <%= Time.current %>
+
+compra_maria:
+  persona: two
+  tipo: compra
+  estado: pendiente
+  metodo_entrega: retiro
+  costo_envio: 0
+  total: 950000
+  numero_orden: ORD-TEST-0002
+  fecha: <%= Time.current %>
+  direccion: Santiago
+  created_at: <%= Time.current %>
+  updated_at: <%= Time.current %>

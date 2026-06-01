@@ -1,0 +1,13 @@
+<div class="seller-review-card">
+  <div class="seller-review-header">
+    <strong><%= resena.titulo.presence || "Calificación" %></strong>
+    <span class="rating">★ <%= resena.calificacion %>/5</span>
+  </div>
+  <p class="seller-review-body"><%= resena.comentario %></p>
+  <div class="seller-review-meta">
+    <small>por <%= link_to resena.comprador.username.presence || resena.comprador.email, perfil_publico_path(resena.comprador.username) %> • <%= time_ago_in_words(resena.created_at) %> atrás</small>
+    <% if show_delete && resena.conversacion_id.present? && (resena.comprador == current_persona || current_persona.administrador?) %>
+      <%= button_to "Eliminar", "/conversaciones/#{resena.conversacion_id}/resenas_vendedor/#{resena.id}", method: :delete, data: { confirm: "¿Eliminar esta reseña?" }, class: "btn btn--link" %>
+    <% end %>
+  </div>
+</div>

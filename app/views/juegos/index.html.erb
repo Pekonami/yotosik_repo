@@ -1,0 +1,76 @@
+<section class="catalog-page">
+  <h1>Juegos</h1>
+  <p>Catalogo de juegos utilizados para recomendaciones y requisitos.</p>
+
+  <% if persona_signed_in? %>
+    <section class="catalog-card" style="margin-bottom: 1rem;">
+      <h2>Biblioteca de Steam</h2>
+      <% if current_persona.steam_account_id.present? %>
+        <p><strong>Steam ID conectado:</strong> <%= current_persona.steam_account_id %></p>
+        <p>Sincroniza tu biblioteca para agregar a este catalogo los juegos de tu cuenta y revisar sus requisitos.</p>
+        <%= button_to "Sincronizar biblioteca Steam",
+                      sincronizar_steam_juegos_path,
+                      method: :post,
+                      params: { steam_account_id: current_persona.steam_account_id },
+                      class: "btn btn--primary" %>
+      <% else %>
+        <p>Conecta tu Steam ID de 64 bits para importar tus juegos y sus requisitos.</p>
+        <%= form_with url: sincronizar_steam_juegos_path, method: :post, local: true, class: "catalog-filters" do |f| %>
+          <div>
+            <%= f.label :steam_account_id, "Steam ID" %>
+            <%= f.text_field :steam_account_id, placeholder: "7656119..." %>
+          </div>
+          <%= f.submit "Conectar y sincronizar", class: "btn btn--primary" %>
+        <% end %>
+      <% end %>
+
+      <% if @steam_juegos.any? %>
+        <div class="grid-list" style="margin-top: 1rem;">
+          <% @steam_juegos.first(4).each do |juego| %>
+            <article class="catalog-card">
+              <h3><%= link_to juego.nombre, juego_path(juego) %></h3>
+              <p><strong>Genero:</strong> <%= juego.genero.presence || "No especificado" %></p>
+              <p><strong>Steam App ID:</strong> <%= juego.steam_app_id.presence || "Sin asociar" %></p>
+            </article>
+          <% end %>
+        </div>
+      <% end %>
+    </section>
+  <% end %>
+
+  <%= form_with url: juegos_path, method: :get, local: true, class: "catalog-filters" do |f| %>
+    <div>
+      <%= f.label :q, "Buscar" %>
+      <%= f.text_field :q, value: @termino_busqueda, placeholder: "Nombre o genero" %>
+    </div>
+    <div>
+      <%= f.label :genero, "Genero" %>
+      <%= f.select :genero,
+                   options_for_select([["Todos", ""]] + @generos.map { |g| [g, g] }, @genero_actual),
+                   {},
+                   {} %>
+    </div>
+    <div>
+      <%= f.label :steam_app_id, "Steam App ID" %>
+      <%= f.number_field :steam_app_id, value: @steam_app_id, min: 0 %>
+    </div>
+    <div>
+      <%= f.label :fecha_desde, "Fecha desde" %>
+      <%= f.date_field :fecha_desde, value: (@fecha_desde&.strftime("%Y-%m-%d")) %>
+    </div>  
+    <%= f.submit "Filtrar", class: "btn btn--primary" %>
+    <% if @filtro_activo %>
+      <%= link_to "Limpiar", juegos_path, class: "btn btn--secondary" %>
+    <% end %>
+  <% end %>
+
+  <div class="grid-list">
+    <% @juegos.each do |juego| %>
+      <article class="catalog-card">
+        <h2><%= link_to juego.nombre, juego_path(juego) %></h2>
+        <p><strong>Genero:</strong> <%= juego.genero.presence || "No especificado" %></p>
+        <p><strong>Steam App ID:</strong> <%= juego.steam_app_id.presence || "Sin asociar" %></p>
+      </article>
+    <% end %>
+  </div>
+</section>

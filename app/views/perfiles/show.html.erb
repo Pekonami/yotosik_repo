@@ -1,0 +1,70 @@
+<section class="catalog-page">
+  <div class="catalog-card">
+    <% if persona_signed_in? && current_persona == @persona %>
+      <div class="landing-auth__actions" style="margin: 0.8rem 0 1rem;">
+        <%= link_to "Editar perfil", edit_persona_registration_path, class: "btn btn--negro" %>
+      </div>
+    <% end %>
+    <div style="margin-bottom: 1rem;">
+      <%= avatar_persona(@persona, size: 160) %>
+    </div>
+    <h1><%= @persona.nombres %> <%= @persona.apellidos %></h1>
+    <p><strong>@<%= @persona.username %></strong></p>
+
+    <div class="landing-auth__actions" style="margin: 0.8rem 0 1rem;">
+      <%= link_to "Calificaciones", perfil_calificaciones_path(@persona.username), class: "btn btn--secondary" %>
+    </div>
+
+    <% if @persona.ciudad.present? %>
+      <p><strong>Ciudad:</strong> <%= @persona.ciudad %></p>
+    <% end %>
+
+    <% if @persona.sitio_web.present? %>
+      <p>
+        <strong>Sitio web:</strong>
+        <%= link_to @persona.sitio_web, @persona.sitio_web, target: "_blank", rel: "noopener" %>
+      </p>
+    <% end %>
+
+    <% if @persona.biografia.present? %>
+      <hr class="landing-auth__divider">
+      <p><strong>Biografía</strong></p>
+      <p><%= simple_format(@persona.biografia) %></p>
+    <% end %>
+  </div>
+
+  <div class="catalog-card" style="margin-top: 1rem;">
+    <h2>Productos publicados</h2>
+
+    <% if @productos_publicados.any? %>
+      <div class="grid-list">
+        <% @productos_publicados.each do |producto| %>
+          <div class="catalog-card">
+            <p><strong><%= producto.nombre %></strong></p>
+            <p><%= producto.marca %> - <%= producto.categoria %></p>
+            <p>$<%= producto.precio %></p>
+            <p><strong>Stock:</strong> <%= producto.stock %></p>
+            <% if producto.stock.to_i <= 0 %>
+              <p><strong>Estado:</strong> agotado</p>
+            <% end %>
+            <% if @puede_ver_inactivos && producto.estado_publicacion == "inactivo" %>
+              <p><strong>Estado de publicacion:</strong> inactivo</p>
+            <% end %>
+            <%= link_to "Ver producto", producto_path(producto), class: "btn btn--secondary" %>
+            <% if persona_signed_in? && current_persona == @persona %>
+              <div class="landing-auth__actions" style="margin-top: 0.6rem;">
+                <%= button_to "Eliminar producto",
+                              producto_path(producto),
+                              method: :delete,
+                              data: { turbo_confirm: "¿Eliminar este producto?" },
+                              class: "btn btn--danger" %>
+              </div>
+            <% end %>
+          </div>
+        <% end %>
+      </div>
+    <% else %>
+      <p>Este usuario aún no tiene productos activos.</p>
+    <% end %>
+  </div>
+</section>

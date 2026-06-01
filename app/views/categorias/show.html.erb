@@ -1,0 +1,17 @@
+<section class="catalog-page">
+  <h1>Categoria: <%= @categoria %></h1>
+  <p><%= pluralize(@productos.size, "producto", "productos") %> en esta categoria.</p>
+
+  <div class="grid-list">
+    <% @productos.each do |producto| %>
+      <article class="catalog-card">
+        <h2><%= link_to producto.nombre, producto_path(producto) %></h2>
+        <p><strong>Marca:</strong> <%= producto.marca %></p>
+        <p><strong>Precio:</strong> $<%= producto.precio %></p>
+        <p><strong>Vendedor:</strong> <%= producto.vendedor.username %></p>
+      </article>
+    <% end %>
+  </div>
+
+  <p><%= link_to "Volver a categorias", categorias_path %></p>
+</section>

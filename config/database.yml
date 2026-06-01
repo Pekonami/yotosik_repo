@@ -1,0 +1,39 @@
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+  username: <%= ENV["DB_USERNAME"] %>
+  password: <%= ENV["DB_PASSWORD"] %>
+  host: <%= ENV["DB_HOST"] %>
+
+development:
+  <<: *default
+  database: ucdigital_development
+  username: postgres
+  password: 1234
+  host: localhost
+
+test:
+  <<: *default
+  database: ucdigital_test
+
+production:
+  primary: &primary_production
+    <<: *default
+    database: ucdigital_production
+    username: ucdigital
+    password: <%= ENV["UCDIGITAL_DATABASE_PASSWORD"] %>
+    url: <%= ENV['DATABASE_URL'] %>
+  cache:
+    <<: *primary_production
+    database: ucdigital_production_cache
+    migrations_paths: db/cache_migrate
+  queue:
+    <<: *primary_production
+    database: ucdigital_production_queue
+    migrations_paths: db/queue_migrate
+  cable:
+    <<: *primary_production
+    database: ucdigital_production_cable
+    migrations_paths: db/cable_migrate
+

@@ -1,0 +1,98 @@
+<section class="catalog-page">
+  <h1><%= @producto.nombre %></h1>
+  <% if @producto.imagen.attached? %>
+    <p><%= image_tag @producto.imagen, alt: "Imagen de #{@producto.nombre}", style: "max-width: 420px; width: 100%; max-height: 320px; object-fit: cover; border-radius: 10px;" %></p>
+  <% end %>
+  <p><strong>Categoria:</strong> <%= @producto.categoria %></p>
+  <p><strong>Marca:</strong> <%= @producto.marca %></p>
+  <p><strong>Precio:</strong> $<%= @producto.precio %></p>
+  <p><strong>Condicion:</strong> <%= @producto.condicion %></p>
+  <p><strong>Stock:</strong> <%= @producto.stock %></p>
+  <p><strong>Vendedor:</strong> <%= @producto.vendedor.username %></p>
+  <p><strong>Descripcion:</strong> <%= @producto.descripcion.presence || "Sin descripcion" %></p>
+
+  <% if persona_signed_in? %>
+    <div class="catalog-filters">
+      <% if @producto.estado_publicacion == "activo" && current_persona != @producto.vendedor %>
+        <%= form_with url: carrito_items_path, method: :post, local: true do |f| %>
+          <%= hidden_field_tag :producto_id, @producto.id %>
+          <label>
+            Cantidad
+            <%= number_field_tag :cantidad, 1, min: 1, max: @producto.stock %>
+          </label>
+          <%= f.submit "Agregar al carrito", class: "btn btn--primary" %>
+        <% end %>
+        <%= link_to "Ver carrito", carrito_path, class: "btn btn--secondary" %>
+        <%= button_to "Iniciar chat con vendedor",
+                      conversaciones_path(producto_id: @producto.id),
+                      method: :post,
+                      class: "btn btn--secondary" %>
+      <% else %>
+        <%= link_to "Ver carrito", carrito_path, class: "btn btn--secondary" %>
+      <% end %>
+    </div>
+  <% end %>
+
+  <section>
+    <h2>Recomendaciones donde aparece este producto</h2>
+    <% if @recomendaciones.any? %>
+      <div class="grid-list">
+        <% @recomendaciones.each do |recomendacion| %>
+          <article class="catalog-card">
+            <h3><%= link_to recomendacion.juego.nombre, juego_path(recomendacion.juego) %></h3>
+            <p><strong>Preset:</strong> <%= recomendacion.preset %></p>
+            <p><strong>Resolucion:</strong> <%= recomendacion.resolucion %></p>
+            <p><strong>FPS objetivo:</strong> <%= recomendacion.fps_objetivo %></p>
+          </article>
+        <% end %>
+      </div>
+    <% else %>
+      <p>No hay recomendaciones asociadas a este producto.</p>
+    <% end %>
+  </section>
+
+  <section>
+    <h2>Productos relacionados</h2>
+    <% if @relacionados.any? %>
+      <div class="grid-list">
+        <% @relacionados.each do |relacionado| %>
+          <article class="catalog-card">
+            <h3><%= link_to relacionado.nombre, producto_path(relacionado) %></h3>
+            <p><strong>Marca:</strong> <%= relacionado.marca %></p>
+            <p><strong>Precio:</strong> $<%= relacionado.precio %></p>
+          </article>
+        <% end %>
+      </div>
+    <% else %>
+      <p>No hay productos relacionados en esta categoria.</p>
+    <% end %>
+  </section>
+
+  <section>
+    <h2>Reseñas del producto</h2>
+    <p><strong>Promedio:</strong> <%= @producto.promedio_calificacion || "Sin reseñas" %></p>
+
+    <div class="reviews-list">
+      <% @producto.resenas_producto.where(aprobada: true).each do |resena| %>
+        <%= render partial: "resenas_producto/resena", locals: { resena: resena } %>
+      <% end %>
+    </div>
+
+    <% if persona_signed_in? %>
+      <% if current_persona != @producto.vendedor %>
+        <div class="review-form">
+          <%= render 'resenas_producto/form', producto: @producto %>
+        </div>
+      <% else %>
+        <p>No puedes reseñar tu propio producto.</p>
+      <% end %>
+    <% else %>
+      <p><%= link_to "Inicia sesión para dejar una reseña", new_persona_session_path %></p>
+    <% end %>
+  </section>
+
+  <div class="landing-auth__actions" style="margin-top: 1rem;">
+    <%= link_to "Volver al catalogo", catalogo_path, class: "btn btn--secondary" %>
+    <%= link_to "Volver al listado de productos", productos_path, class: "btn btn--secondary" %>
+  </div>
+</section>

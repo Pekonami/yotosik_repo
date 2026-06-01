@@ -1,0 +1,32 @@
+<section class="catalog-page">
+  <div class="catalog-card">
+    <h1>Mis reclamos</h1>
+    <p class="landing-auth__subtitle">Aquí puedes ver todos tus reclamos y su estado</p>
+
+    <div class="landing-auth__actions">
+      <%= link_to "Nuevo reclamo", new_reclamo_path, class: "btn btn--primary" %>
+      <%= link_to "Volver", root_path, class: "btn btn--secondary" %>
+    </div>
+
+    <% if @reclamos.any? %>
+      <div class="grid-list" style="margin-top: 1rem;">
+        <% @reclamos.each do |r| %>
+          <div class="catalog-card">
+            <h3><%= r.titulo %></h3>
+            <p><strong>Tipo:</strong> <%= r.tipo %></p>
+            <p><strong>Estado:</strong> <%= r.estado %></p>
+            <p class="muted"><%= r.created_at.to_date %></p>
+            <div class="landing-auth__actions">
+              <%= link_to "Ver", reclamo_path(r), class: "btn btn--secondary" %>
+            </div>
+          </div>
+        <% end %>
+      </div>
+    <% else %>
+      <div style="text-align:center; margin-top:1rem;">
+        <p class="muted">Aún no has creado ningún reclamo.</p>
+        <%= link_to "Crear tu primer reclamo", new_reclamo_path, class: "btn btn--primary" %>
+      </div>
+    <% end %>
+  </div>
+</section>

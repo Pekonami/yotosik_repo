@@ -1,0 +1,6 @@
+macbook_chat:
+  comprador_id: <%= ActiveRecord::FixtureSet.identify(:two) %>
+  vendedor_id: <%= ActiveRecord::FixtureSet.identify(:one) %>
+  producto_id: <%= ActiveRecord::FixtureSet.identify(:macbook_air) %>
+  created_at: <%= Time.current %>
+  updated_at: <%= Time.current %>

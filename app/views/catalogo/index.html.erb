@@ -1,0 +1,159 @@
+<section class="catalog-page">
+  <h1>Catalogo</h1>
+  <p>Explora productos de hardware, categorias y juegos relacionados con sus especificaciones.</p>
+
+  <% if persona_signed_in? && @steam_juegos.any? %>
+    <section>
+      <h2>Tu biblioteca de Steam</h2>
+      <div class="grid-list">
+        <% @steam_juegos.first(6).each do |juego| %>
+          <% importacion = @steam_importaciones.find { |item| item.juego_id == juego.id } %>
+          <article class="catalog-card">
+            <h3><%= link_to juego.nombre, juego_path(juego) %></h3>
+            <p><strong>Genero:</strong> <%= juego.genero.presence || "No especificado" %></p>
+            <p><strong>Steam App ID:</strong> <%= juego.steam_app_id.presence || "Sin asociar" %></p>
+            <% if importacion&.steam_requirements_present? %>
+              <p><strong>Requisitos Steam:</strong> listos para consultar en el detalle del juego.</p>
+            <% end %>
+          </article>
+        <% end %>
+      </div>
+    </section>
+  <% end %>
+
+  <section>
+  <h2>Buscador</h2>
+  <section>
+  <%= form_with url: catalogo_path, method: :get, local: true, class: "catalog-filters" do |f| %>
+    <%= f.text_field :q, value: @termino_busqueda, placeholder: "Nombre, marca o descripcion" %>
+    <%= f.number_field :precio_min, value: @precio_min, min: 0, placeholder: "Precio min" %>
+    <%= f.number_field :precio_max, value: @precio_max, min: 0, placeholder: "Precio max" %>
+    <%= f.date_field :fecha_desde, value: (@fecha_desde&.strftime("%Y-%m-%d")) %>
+    <%= f.submit "Buscar", class: "btn btn--primary" %>
+    <% if @filtro_activo %>
+      <%= link_to "Limpiar", catalogo_path, class: "btn btn--secondary" %>
+    <% end %>
+  <% end %>
+
+  <section>
+    <h2>Recomendaciones por presupuesto y especificaciones</h2>
+    <%= form_with url: catalogo_path, method: :get, local: true, class: "catalog-filters" do |f| %>
+      <%= f.number_field :reco_presupuesto, value: @reco_presupuesto, min: 0, placeholder: "Presupuesto (obligatorio)", required: true %>
+      <%= f.text_field :reco_cpu, value: @reco_cpu, placeholder: "CPU (opcional)" %>
+      <%= f.text_field :reco_gpu, value: @reco_gpu, placeholder: "GPU (opcional)" %>
+      <%= f.number_field :reco_ram_gb, value: @reco_ram_gb, min: 1, placeholder: "RAM (GB) (opcional)" %>
+      <%= f.number_field :reco_storage_gb, value: @reco_storage_gb, min: 1, placeholder: "Almacenamiento (GB) (opcional)" %>
+      <%= f.select :reco_preset,
+                   options_for_select([ ["Preset", ""] ] + @reco_presets.map { |p| [p, p] }, @reco_preset),
+                   {},
+                   {} %>
+      <%= f.select :reco_resolucion,
+                   options_for_select([ ["Resolucion", ""] ] + @reco_resoluciones.map { |r| [r, r] }, @reco_resolucion),
+                   {},
+                   {} %>
+      <%= f.number_field :reco_fps, value: @reco_fps, min: 1, placeholder: "FPS objetivo (opcional)" %>
+      <%= f.submit "Recomendar", class: "btn btn--primary" %>
+      <% if @reco_activo %>
+        <%= link_to "Limpiar", catalogo_path, class: "btn btn--secondary" %>
+      <% end %>
+    <% end %>
+
+    <% if @reco_falta_presupuesto %>
+      <p>Para ver recomendaciones debes ingresar un presupuesto.</p>
+    <% end %>
+
+    <% if @reco_activo %>
+      <% if @reco_resultados.any? %>
+        <div class="grid-list">
+          <% @reco_resultados.each do |resultado| %>
+            <% requisito = resultado[:requisito] %>
+            <article class="catalog-card">
+              <h3><%= link_to resultado[:juego].nombre, juego_path(resultado[:juego]) %></h3>
+              <p><strong>Preset:</strong> <%= requisito.preset %></p>
+              <p><strong>Resolucion:</strong> <%= requisito.resolucion %></p>
+              <p><strong>FPS objetivo:</strong> <%= requisito.fps_objetivo %></p>
+              <p><strong>CPU ref.:</strong> <%= requisito.cpu_referencia.presence || "No especificada" %></p>
+              <p><strong>GPU ref.:</strong> <%= requisito.gpu_referencia.presence || "No especificada" %></p>
+              <p><strong>RAM:</strong> <%= requisito.ram_gb.presence || "-" %> GB</p>
+              <p><strong>Almacenamiento:</strong> <%= requisito.storage_gb.presence || "-" %> GB</p>
+              <% if resultado[:costo_min] %>
+                <p><strong>Presupuesto minimo estimado:</strong> $<%= resultado[:costo_min] %></p>
+              <% elsif @reco_presupuesto.present? %>
+                <p><strong>Presupuesto:</strong> sin estimacion de costo</p>
+              <% end %>
+            </article>
+          <% end %>
+        </div>
+      <% else %>
+        <p>No hay juegos que cumplan con ese presupuesto y especificaciones.</p>
+      <% end %>
+
+      <% if @reco_sin_costos.any? && @reco_presupuesto.present? %>
+        <p>Algunos juegos cumplen los requisitos, pero no tienen recomendaciones de componentes para comparar presupuesto.</p>
+      <% end %>
+    <% end %>
+  </section>
+
+  <section>
+    <h2>Categorias disponibles</h2>
+    <div class="pill-list">
+      <% @categorias.each do |categoria| %>
+        <%= link_to categoria, categoria_path(categoria), class: "pill" %>
+      <% end %>
+    </div>
+  </section>
+
+  <section>
+    <h2><%= @filtro_activo ? "Productos encontrados" : "Productos recientes" %></h2>
+    <% if @productos_recientes.any? %>
+      <div class="grid-list">
+        <% @productos_recientes.each do |producto| %>
+          <article class="catalog-card">
+            <h3><%= link_to producto.nombre, producto_path(producto) %></h3>
+            <p><strong>Categoria:</strong> <%= producto.categoria %></p>
+            <p><strong>Marca:</strong> <%= producto.marca %></p>
+            <p><strong>Precio:</strong> $<%= producto.precio %></p>
+          </article>
+        <% end %>
+      </div>
+    <% else %>
+      <p>No hay productos para los filtros actuales.</p>
+    <% end %>
+  </section>
+
+  <section>
+    <h2><%= @filtro_activo ? "Juegos encontrados" : "Juegos recientes" %></h2>
+    <% if @juegos_recientes.any? %>
+      <div class="grid-list">
+        <% @juegos_recientes.each do |juego| %>
+          <article class="catalog-card">
+            <h3><%= link_to juego.nombre, juego_path(juego) %></h3>
+            <p><strong>Genero:</strong> <%= juego.genero.presence || "No especificado" %></p>
+            <p><strong>Steam App ID:</strong> <%= juego.steam_app_id.presence || "Sin asociar" %></p>
+          </article>
+        <% end %>
+      </div>
+    <% else %>
+      <p>No hay juegos para los filtros actuales.</p>
+    <% end %>
+  </section>
+</section>
+
+<section>
+  <h2>Todos nuestros productos y juegos</h2>
+<section>
+
+<div class="catalog-stats">
+    <article class="catalog-card">
+      <h2>Productos</h2>
+      <p class="catalog-number"><%= @total_productos %></p>
+      <%= link_to "Ver productos", productos_path %>
+    </article>
+
+    <article class="catalog-card">
+      <h2>Juegos</h2>
+      <p class="catalog-number"><%= @total_juegos %></p>
+      <%= link_to "Ver juegos", juegos_path %>
+    </article>
+
+  </div>

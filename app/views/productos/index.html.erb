@@ -1,0 +1,78 @@
+<section class="catalog-page">
+  <h1>Productos</h1>
+  <p>Explora el catalogo de hardware publicado por vendedores.</p>
+
+  <%= form_with url: productos_path, method: :get, local: true, class: "catalog-filters" do |f| %>
+    <div>
+      <%= f.label :q, "Buscar" %>
+      <%= f.text_field :q, value: @termino_busqueda, placeholder: "Nombre, marca o descripcion" %>
+    </div>
+
+    <div>
+      <%= f.label :categoria, "Categoria" %>
+      <%= f.select :categoria,
+                   options_for_select([["Todas", ""]] + @categorias.map { |c| [c, c] }, @categoria_actual),
+                   {},
+                   {} %>
+    </div>
+
+    <div>
+      <%= f.label :estado_publicacion, "Estado" %>
+      <%= f.select :estado_publicacion,
+                   options_for_select([["Todos", ""]] + @estados_publicacion.map { |e| [e, e] }, @estado_actual),
+                   {},
+                   {} %>
+    </div>
+
+    <div>
+      <%= f.label :condicion, "Condicion" %>
+      <%= f.select :condicion,
+                   options_for_select([["Todas", ""]] + @condiciones.map { |c| [c, c] }, @condicion_actual),
+                   {},
+                   {} %>
+    </div>
+
+    <div>
+      <%= f.label :precio_min, "Precio min" %>
+      <%= f.number_field :precio_min, value: @precio_min, min: 0 %>
+    </div>
+
+    <div>
+      <%= f.label :precio_max, "Precio max" %>
+      <%= f.number_field :precio_max, value: @precio_max, min: 0 %>
+    </div>
+
+    <div>
+      <%= f.label :stock_min, "Stock min" %>
+      <%= f.number_field :stock_min, value: @stock_min, min: 0 %>
+    </div>
+
+    <div>
+      <%= f.label :stock_max, "Stock max" %>
+      <%= f.number_field :stock_max, value: @stock_max, min: 0 %>
+    </div>
+
+    <div>
+      <%= f.label :fecha_desde, "Fecha desde" %>
+      <%= f.date_field :fecha_desde, value: (@fecha_desde&.strftime("%Y-%m-%d")) %>
+    </div>
+
+
+    <%= f.submit "Filtrar", class: "btn btn--primary" %>
+    <% if @filtro_activo %>
+      <%= link_to "Limpiar", productos_path, class: "btn btn--secondary" %>
+    <% end %>
+  <% end %>
+
+  <div class="grid-list">
+    <% @productos.each do |producto| %>
+      <article class="catalog-card">
+        <h2><%= link_to producto.nombre, producto_path(producto) %></h2>
+        <p><strong>Categoria:</strong> <%= producto.categoria %></p>
+        <p><strong>Marca:</strong> <%= producto.marca %></p>
+        <p><strong>Precio:</strong> $<%= producto.precio %></p>
+        <p><strong>Estado:</strong> <%= producto.estado_publicacion %></p>
+      </article>
+    <% end %>
+  </div>
+</section>

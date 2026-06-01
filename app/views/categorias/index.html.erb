@@ -1,0 +1,13 @@
+<section class="catalog-page">
+  <h1>Categorias</h1>
+  <p>Listado de categorias de productos disponibles en el catalogo.</p>
+
+  <div class="grid-list">
+    <% @categorias.each do |categoria, cantidad| %>
+      <article class="catalog-card">
+        <h2><%= link_to categoria, categoria_path(categoria) %></h2>
+        <p><%= pluralize(cantidad, "producto", "productos") %></p>
+      </article>
+    <% end %>
+  </div>
+</section>

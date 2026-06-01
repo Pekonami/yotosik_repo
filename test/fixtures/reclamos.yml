@@ -1,0 +1,39 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  titulo: Producto llego con falla visible
+  descripcion: El producto llego con un golpe visible y no coincide con la descripcion publicada.
+  tipo: vendedor
+  categoria: Producto_dañado
+  estado: pendiente
+  prioridad: media
+  reclamante: two
+  vendedor: two
+  producto: thinkpad_x1
+  detalle_compra: detalle_2
+  administrador: two
+  resultado_investigacion: Se solicita evidencia al vendedor.
+  resolucion:
+  notas_internas:
+  evidencias_urls: []
+  created_at: <%= Time.current %>
+  updated_at: <%= Time.current %>
+
+two:
+  titulo: Cobro duplicado en la plataforma
+  descripcion: Se realizo un cobro doble para la misma orden y no aparece reembolso automatico.
+  tipo: plataforma
+  categoria: Cobro_erróneo
+  estado: revision
+  prioridad: alta
+  reclamante: two
+  vendedor:
+  producto:
+  detalle_compra:
+  administrador: two
+  resultado_investigacion: Caso en revision por soporte de pagos.
+  resolucion:
+  notas_internas: Revisar logs del proveedor de pago.
+  evidencias_urls: []
+  created_at: <%= Time.current %>
+  updated_at: <%= Time.current %>

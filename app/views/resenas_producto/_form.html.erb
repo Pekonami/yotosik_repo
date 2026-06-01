@@ -1,0 +1,17 @@
+<%= form_with scope: :resena_producto, url: "/productos/#{@producto.id}/resenas_producto", local: true do |f| %>
+  <div>
+    <%= f.label :calificacion, "Calificación" %>
+    <%= f.select :calificacion, options_for_select((1..5).map {|n| ["#{n} ★", n]}), {}, class: "" %>
+  </div>
+  <div>
+    <%= f.label :titulo, "Título" %>
+    <%= f.text_field :titulo %>
+  </div>
+  <div>
+    <%= f.label :comentario, "Comentario" %>
+    <%= f.text_area :comentario, rows: 4 %>
+  </div>
+  <div>
+    <%= f.submit "Enviar reseña", class: "btn btn--primary" %>
+  </div>
+<% end %>

@@ -1,0 +1,49 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+macbook_air:
+  nombre: MacBook Air
+  categoria: Laptops
+  marca: Apple
+  precio: 1200000
+  condicion: Nuevo
+  stock: 10
+  descripcion: Laptop ultraligera de Apple
+  estado_publicacion: activo
+  rank: 10
+  vendedor: one
+
+thinkpad_x1:
+  nombre: ThinkPad X1 Carbon
+  categoria: Laptops
+  marca: Lenovo
+  precio: 950000
+  condicion: Nuevo
+  stock: 5
+  descripcion: Laptop empresarial de alto rendimiento
+  estado_publicacion: activo
+  rank: 9
+  vendedor: two
+
+hp_monitor:
+  nombre: HP 24\" Monitor
+  categoria: Monitores
+  marca: HP
+  precio: 150000
+  condicion: Nuevo
+  stock: 20
+  descripcion: Monitor Full HD de 24 pulgadas
+  estado_publicacion: activo
+  rank: 0
+  vendedor: one
+
+gpu_rtx:
+  nombre: RTX 4070
+  categoria: GPU
+  marca: NVIDIA
+  precio: 500000
+  condicion: Nuevo
+  stock: 5
+  descripcion: Tarjeta grafica potente
+  estado_publicacion: activo
+  rank: 0
+  vendedor: one

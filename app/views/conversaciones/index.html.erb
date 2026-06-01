@@ -1,0 +1,29 @@
+<section class="catalog-page">
+  <div class="chat-header">
+    <h1>Mis conversaciones</h1>
+    <%= link_to "Volver al menu vendedor", menu_vendedor_path, class: "btn btn--secondary" %>
+  </div>
+
+  <% if @conversaciones.any? %>
+    <div class="grid-list">
+      <% @conversaciones.each do |conversacion| %>
+        <% otro = conversacion.comprador_id == current_persona.id ? conversacion.vendedor : conversacion.comprador %>
+        <% ultimo_mensaje = conversacion.mensajes.max_by(&:created_at) %>
+        <article class="catalog-card">
+          <h3><%= link_to "Conversacion ##{conversacion.id}", conversacion_path(conversacion) %></h3>
+          <p><strong>Con:</strong> <%= otro.username.presence || otro.email %></p>
+          <% if conversacion.producto.present? %>
+            <p><strong>Producto:</strong> <%= link_to conversacion.producto.nombre, producto_path(conversacion.producto) %></p>
+          <% end %>
+          <% if ultimo_mensaje.present? %>
+            <p><strong>Ultimo mensaje:</strong> <%= ultimo_mensaje.contenido %></p>
+          <% else %>
+            <p>Sin mensajes todavia.</p>
+          <% end %>
+        </article>
+      <% end %>
+    </div>
+  <% else %>
+    <p>No tienes conversaciones aun.</p>
+  <% end %>
+</section>

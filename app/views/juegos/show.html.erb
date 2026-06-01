@@ -1,0 +1,98 @@
+<section class="catalog-page">
+  <h1><%= @juego.nombre %></h1>
+  <p><strong>Genero:</strong> <%= @juego.genero.presence || "No especificado" %></p>
+  <p><strong>Steam App ID:</strong> <%= @juego.steam_app_id.presence || "Sin asociar" %></p>
+
+  <section>
+    <h2>Requisitos del juego</h2>
+    <% if @requisitos.any? %>
+      <div class="grid-list">
+        <% @requisitos.each do |req| %>
+          <article class="catalog-card">
+            <p><strong>Preset:</strong> <%= req.preset %></p>
+            <p><strong>Resolucion:</strong> <%= req.resolucion %></p>
+            <p><strong>FPS objetivo:</strong> <%= req.fps_objetivo %></p>
+            <p><strong>CPU ref.:</strong> <%= req.cpu_referencia.presence || "No especificada" %></p>
+            <p><strong>GPU ref.:</strong> <%= req.gpu_referencia.presence || "No especificada" %></p>
+            <p><strong>RAM:</strong> <%= req.ram_gb.presence || "-" %> GB</p>
+            <p><strong>Almacenamiento:</strong> <%= req.storage_gb.presence || "-" %> GB</p>
+          </article>
+        <% end %>
+      </div>
+    <% else %>
+      <p>No hay requisitos cargados para este juego.</p>
+    <% end %>
+
+    <% if @steam_requisitos.present? %>
+      <article class="catalog-card" style="margin-top: 1rem;">
+        <h3>Requisitos obtenidos de Steam</h3>
+        <% if @steam_requisitos["minimum"].present? %>
+          <p><strong>Mínimos:</strong> <%= @steam_requisitos["minimum"] %></p>
+        <% end %>
+        <% if @steam_requisitos["recommended"].present? %>
+          <p><strong>Recomendados:</strong> <%= @steam_requisitos["recommended"] %></p>
+        <% end %>
+      </article>
+    <% end %>
+  </section>
+
+  <section>
+    <h2>Recomendaciones asociadas</h2>
+    <% if @recomendaciones.any? %>
+      <div class="grid-list">
+        <% @recomendaciones.each do |recomendacion| %>
+          <article class="catalog-card">
+            <p><strong>Preset:</strong> <%= recomendacion.preset %></p>
+            <p><strong>Resolucion:</strong> <%= recomendacion.resolucion %></p>
+            <p><strong>FPS objetivo:</strong> <%= recomendacion.fps_objetivo %></p>
+            <p><strong>Productos recomendados:</strong> <%= recomendacion.recomendacion_items.size %></p>
+            <p><strong>Creada por:</strong> <%= recomendacion.persona&.username || "Sistema" %></p>
+            <% if recomendacion.recomendacion_items.any? %>
+              <ul>
+                <% recomendacion.recomendacion_items.each do |item| %>
+                  <li>
+                    <%= link_to item.producto.nombre, producto_path(item.producto) %>
+                    (<%= item.producto.categoria %>, $<%= item.producto.precio %>)
+                    <% if item.razon.present? %>
+                      - <%= item.razon %>
+                    <% end %>
+                  </li>
+                <% end %>
+              </ul>
+            <% else %>
+              <p>No hay productos recomendados para esta recomendacion.</p>
+            <% end %>
+          </article>
+        <% end %>
+      </div>
+    <% else %>
+      <p>No hay recomendaciones registradas para este juego.</p>
+    <% end %>
+  </section>
+
+  <section>
+    <h2>Importaciones de Steam</h2>
+    <% if @importaciones.any? %>
+      <div class="grid-list">
+        <% @importaciones.each do |importacion| %>
+          <article class="catalog-card">
+            <p><strong>Estado:</strong> <%= importacion.estado %></p>
+            <p><strong>Requisitos Steam:</strong> <%= importacion.steam_requirements_status.humanize %></p>
+            <p><strong>URL:</strong> <%= importacion.url %></p>
+            <p><strong>Actualizada:</strong> <%= l(importacion.updated_at, format: :short) %></p>
+            <% if importacion.steam_requirements_present? %>
+              <p><strong>Requisitos Steam:</strong> disponibles en esta importación.</p>
+            <% end %>
+          </article>
+        <% end %>
+      </div>
+    <% else %>
+      <p>No hay importaciones de Steam para este juego.</p>
+    <% end %>
+  </section>
+
+  <div class="landing-auth__actions" style="margin-top: 1rem;">
+    <%= link_to "Volver al catalogo", catalogo_path, class: "btn btn--secondary" %>
+    <%= link_to "Volver al listado de juegos", juegos_path, class: "btn btn--secondary" %>
+  </div>
+</section>

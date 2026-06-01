@@ -1,0 +1,283 @@
+<section class="catalog-page">
+  <h1>Menu vendedor</h1>
+  <p>Administra tus publicaciones y revisa el historial de productos vendidos.</p>
+
+  <h2>Solicitudes de compra recibidas</h2>
+  <% if @solicitudes_por_compra.any? %>
+    <div class="grid-list">
+      <% @solicitudes_por_compra.each do |compra, detalles| %>
+        <% total_solicitud = detalles.sum { |d| d.cantidad * d.precio_unitario } %>
+        <article class="catalog-card">
+          <h3>Orden <%= compra.numero_orden.presence || "Sin numero" %></h3>
+          <p><strong>Comprador:</strong> <%= compra.persona.username.presence || compra.persona.email %></p>
+          <p><strong>Fecha:</strong> <%= l(compra.fecha || compra.created_at, format: :short) %></p>
+          <p><strong>Estado:</strong> <%= compra.estado %></p>
+          <p><strong>Metodo de entrega:</strong> <%= compra.metodo_entrega %></p>
+
+          <p style="margin-top: 0.9rem;"><strong>Productos solicitados:</strong></p>
+          <ul>
+            <% detalles.each do |detalle| %>
+              <li>
+                <%= link_to detalle.producto.nombre, producto_path(detalle.producto) %>
+                - <%= detalle.cantidad %> x $<%= detalle.precio_unitario %>
+              </li>
+            <% end %>
+          </ul>
+          <p><strong>Total de esta solicitud (tus productos):</strong> $<%= total_solicitud %></p>
+
+          <div class="landing-auth__actions" style="margin-top: 0.9rem;">
+            <%= button_to "Aceptar solicitud",
+                          aceptar_solicitud_menu_vendedor_path(compra),
+                          method: :patch,
+                          class: "btn btn--primary" %>
+
+            <%= button_to "Rechazar solicitud",
+                          rechazar_solicitud_menu_vendedor_path(compra),
+                          method: :patch,
+                          data: { turbo_confirm: "¿Seguro que quieres rechazar esta solicitud?" },
+                          class: "btn btn--danger" %>
+          </div>
+        </article>
+      <% end %>
+    </div>
+  <% else %>
+    <p>No tienes solicitudes de compra pendientes.</p>
+  <% end %>
+
+  <h2>Mis productos en venta</h2>
+  <% if @productos_en_venta.any? %>
+    <div class="grid-list">
+      <% @productos_en_venta.each do |producto| %>
+        <article class="catalog-card">
+          <% if producto.imagen.attached? %>
+            <p><%= image_tag producto.imagen, alt: "Imagen de #{producto.nombre}", style: "max-width: 100%; max-height: 180px; object-fit: cover; border-radius: 8px;" %></p>
+          <% end %>
+          <h3><%= link_to producto.nombre, producto_path(producto) %></h3>
+          <p><strong>Categoria:</strong> <%= producto.categoria %></p>
+          <p><strong>Precio:</strong> $<%= producto.precio %></p>
+          <p><strong>Stock:</strong> <%= producto.stock %></p>
+          <% estados = [producto.estado_publicacion] %>
+          <% estados << "agotado" if producto.stock.to_i <= 0 %>
+          <p><strong>Estado:</strong> <%= estados.join(", ") %></p>
+          <div class="landing-auth__actions" style="margin-top: 0.9rem;">
+            <%= form_with url: actualizar_stock_menu_vendedor_path(producto), method: :patch, local: true do %>
+              <%= number_field_tag :cantidad, 1, min: 1 %>
+              <%= submit_tag "Agregar stock", class: "btn btn--secondary" %>
+            <% end %>
+            <%= link_to "Editar", edit_producto_path(producto), class: "btn btn--secondary" %>
+            <% if producto.estado_publicacion == "activo" %>
+              <%= button_to "Poner inactivo",
+                            producto_path(producto),
+                            method: :patch,
+                            params: { producto: { estado_publicacion: "inactivo" }, from_menu_vendedor: true },
+                            class: "btn btn--secondary" %>
+            <% else %>
+              <%= button_to "Activar",
+                            producto_path(producto),
+                            method: :patch,
+                            params: { producto: { estado_publicacion: "activo" }, from_menu_vendedor: true },
+                            class: "btn btn--secondary" %>
+            <% end %>
+            <%= button_to "Eliminar producto",
+                          producto_path(producto),
+                          method: :delete,
+                          data: { turbo_confirm: "¿Eliminar este producto?" },
+                          class: "btn btn--danger" %>
+          </div>
+        </article>
+      <% end %>
+    </div>
+  <% else %>
+    <p>No tienes productos publicados todavía.</p>
+  <% end %>
+
+  <h2 style="margin-top: 1.5rem;">Productos vendidos</h2>
+  <% if @ventas.any? %>
+    <div class="grid-list">
+      <% @ventas.each do |venta| %>
+        <article class="catalog-card">
+          <h3><%= link_to venta.producto.nombre, producto_path(venta.producto) %></h3>
+          <p><strong>Cantidad vendida:</strong> <%= venta.cantidad %></p>
+          <p><strong>Precio unitario:</strong> $<%= venta.precio_unitario %></p>
+          <p><strong>Total vendido:</strong> $<%= venta.cantidad * venta.precio_unitario %></p>
+          <p><strong>Orden:</strong> <%= venta.carrito_compra.numero_orden.presence || "Sin numero" %></p>
+          <div class="landing-auth__actions" style="margin-top: 0.9rem;">
+            <%= button_to "Enviar mensaje al comprador",
+                          conversacion_desde_venta_path(venta),
+                          method: :post,
+                          class: "btn btn--secondary" %>
+          </div>
+        </article>
+      <% end %>
+    </div>
+  <% else %>
+    <p>Aún no registras ventas.</p>
+  <% end %>
+  <h2>Crear producto</h2>
+  <article class="catalog-card" style="margin-bottom: 1.5rem;">
+    <%= form_with model: @nuevo_producto, url: crear_producto_menu_vendedor_path, local: true do |f| %>
+      <% if @nuevo_producto.errors.any? %>
+        <div class="field">
+          <p><strong>No se pudo crear el producto:</strong></p>
+          <ul>
+            <% @nuevo_producto.errors.full_messages.each do |mensaje| %>
+              <li><%= mensaje %></li>
+            <% end %>
+          </ul>
+        </div>
+      <% end %>
+
+      <%= f.hidden_field :categoria, id: "producto_categoria" %>
+      <%= f.hidden_field :marca, id: "producto_marca" %>
+      <%= f.hidden_field :nombre, id: "producto_nombre" %>
+      <%= f.hidden_field :descripcion, id: "producto_descripcion" %>
+
+      <div class="field">
+        <p>
+          <%= select_tag :categoria_selector,
+                         options_for_select(@categorias_form, @nuevo_producto.categoria),
+                         include_blank: "Selecciona categoria",
+                         id: "producto_categoria_selector" %>
+        </p>
+      </div>
+      <div class="field">
+        <p>
+          <%= select_tag :marca_selector,
+                         options_for_select([], @nuevo_producto.marca),
+                         include_blank: "Selecciona marca",
+                         id: "producto_marca_selector" %>
+        </p>
+      </div>
+      <div class="field">
+        <p>
+          <%= select_tag :modelo_selector,
+                         options_for_select([], @nuevo_producto.nombre),
+                         include_blank: "Selecciona modelo",
+                         id: "producto_modelo_selector" %>
+        </p>
+        <p class="muted" id="producto_modelo_descripcion"></p>
+      </div>
+      <div class="field">
+        <p><%= f.text_field :condicion, placeholder: "Condicion (ej: nuevo)" %></p>
+      </div>
+      <div class="field">
+        <p><%= f.select :estado_publicacion,
+                        options_for_select(@estados_publicacion, @nuevo_producto.estado_publicacion),
+                        { include_blank: "Selecciona estado" } %></p>
+      </div>
+      <div class="field">
+        <p><%= f.number_field :precio, min: 1, placeholder: "Precio" %></p>
+      </div>
+      <div class="field">
+        <p><%= f.number_field :stock, min: 0, placeholder: "Stock" %></p>
+      </div>
+      <div class="field">
+        <p><%= f.label :imagen, "Imagen del producto" %></p>
+        <p><%= f.file_field :imagen, accept: "image/png,image/jpeg,image/webp" %></p>
+        <p class="muted">Formatos permitidos: PNG, JPG/JPEG, WEBP. Maximo 5MB.</p>
+      </div>
+
+      <div class="landing-auth__actions" style="margin-top: 0.9rem;">
+        <%= f.submit "Crear producto", class: "btn btn--primary" %>
+      </div>
+    <% end %>
+  </article>
+  <script type="application/json" id="catalogo-modelos-data"><%= raw(json_escape(@catalogo_modelos.to_json)) %></script>
+  <script>
+    document.addEventListener("turbo:load", () => {
+      const dataEl = document.getElementById("catalogo-modelos-data");
+      const categoriaSelect = document.getElementById("producto_categoria_selector");
+      const marcaSelect = document.getElementById("producto_marca_selector");
+      const modeloSelect = document.getElementById("producto_modelo_selector");
+      const hiddenCategoria = document.getElementById("producto_categoria");
+      const hiddenMarca = document.getElementById("producto_marca");
+      const hiddenNombre = document.getElementById("producto_nombre");
+      const hiddenDescripcion = document.getElementById("producto_descripcion");
+      const descripcionModelo = document.getElementById("producto_modelo_descripcion");
+
+      if (!dataEl || !categoriaSelect || !marcaSelect || !modeloSelect) {
+        return;
+      }
+
+      const catalogo = JSON.parse(dataEl.textContent || "{}");
+
+      const setOptions = (select, options, placeholder, selected) => {
+        select.innerHTML = "";
+        const blank = document.createElement("option");
+        blank.value = "";
+        blank.textContent = placeholder;
+        select.appendChild(blank);
+        options.forEach((value) => {
+          const option = document.createElement("option");
+          option.value = value;
+          option.textContent = value;
+          if (value === selected) {
+            option.selected = true;
+          }
+          select.appendChild(option);
+        });
+      };
+
+      const actualizarMarcas = (categoria, selectedMarca = "") => {
+        const marcas = Object.keys(catalogo[categoria] || {});
+        setOptions(marcaSelect, marcas, "Selecciona marca", selectedMarca);
+      };
+
+      const actualizarModelos = (categoria, marca, selectedModelo = "") => {
+        const modelos = (catalogo[categoria] || {})[marca] || [];
+        const nombres = modelos.map((modelo) => modelo.nombre);
+        setOptions(modeloSelect, nombres, "Selecciona modelo", selectedModelo);
+      };
+
+      const actualizarDescripcion = () => {
+        const categoria = categoriaSelect.value;
+        const marca = marcaSelect.value;
+        const modelo = modeloSelect.value;
+        const modelos = (catalogo[categoria] || {})[marca] || [];
+        const match = modelos.find((item) => item.nombre === modelo);
+        if (!match) {
+          descripcionModelo.textContent = "";
+          hiddenNombre.value = "";
+          hiddenDescripcion.value = "";
+          return;
+        }
+        descripcionModelo.textContent = match.descripcion;
+        hiddenNombre.value = match.nombre;
+        hiddenDescripcion.value = match.descripcion;
+      };
+
+      categoriaSelect.addEventListener("change", () => {
+        hiddenCategoria.value = categoriaSelect.value;
+        hiddenMarca.value = "";
+        hiddenNombre.value = "";
+        hiddenDescripcion.value = "";
+        descripcionModelo.textContent = "";
+        actualizarMarcas(categoriaSelect.value);
+        actualizarModelos(categoriaSelect.value, "");
+      });
+
+      marcaSelect.addEventListener("change", () => {
+        hiddenMarca.value = marcaSelect.value;
+        hiddenNombre.value = "";
+        hiddenDescripcion.value = "";
+        descripcionModelo.textContent = "";
+        actualizarModelos(categoriaSelect.value, marcaSelect.value);
+      });
+
+      modeloSelect.addEventListener("change", () => {
+        actualizarDescripcion();
+      });
+
+      const initCategoria = hiddenCategoria.value;
+      const initMarca = hiddenMarca.value;
+      const initModelo = hiddenNombre.value;
+
+      if (initCategoria) {
+        categoriaSelect.value = initCategoria;
+        actualizarMarcas(initCategoria, initMarca);
+        actualizarModelos(initCategoria, initMarca, initModelo);
+        actualizarDescripcion();
+      }
+    });
+  </script>
+</section>

@@ -1,0 +1,13 @@
+minecraft_importacion:
+  juego_id: <%= ActiveRecord::FixtureSet.identify(:minecraft) %>
+  url: https://store.steampowered.com/app/12345
+  estado: completado
+  created_at: <%= Time.current %>
+  updated_at: <%= Time.current %>
+
+elden_ring_importacion:
+  juego_id: <%= ActiveRecord::FixtureSet.identify(:elden_ring) %>
+  url: https://store.steampowered.com/app/67890
+  estado: completado
+  created_at: <%= Time.current %>
+  updated_at: <%= Time.current %>

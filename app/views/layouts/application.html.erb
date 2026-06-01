@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= content_for(:title) || "Ucdigital" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="Ucdigital">
+    <meta name="mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= yield :head %>
+
+    <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
+    <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
+
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+
+    <%# Includes all stylesheet files in app/assets/stylesheets %>
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body class="<%= controller_path.start_with?('admin/') ? 'theme-admin' : '' %>">
+    <div class="flash-wrapper">
+      <% flash.each do |type, message| %>
+        <div class="flash <%= type %>"><%= message %></div>
+      <% end %>
+    </div>
+
+    <header class="site-navbar">
+      <div class="site-navbar__brand">
+        <%= link_to root_path, class: "site-navbar__brand-link" do %>
+          <span class="site-navbar__brand-mark" aria-hidden="true">◉</span>
+          <span class="site-navbar__brand-text">Estación esPCial</span>
+        <% end %>
+      </div>
+
+      <nav class="site-navbar__links" aria-label="Navegación principal">
+        <%= link_to "Catálogo", catalogo_path, class: "site-navbar__link #{'site-navbar__link--active' if current_page?(catalogo_path)}" %>
+        <%= link_to "Productos", productos_path, class: "site-navbar__link #{'site-navbar__link--active' if controller_name == 'productos'}" %>
+        <%= link_to "Juegos", juegos_path, class: "site-navbar__link #{'site-navbar__link--active' if controller_name == 'juegos'}" %>
+        <%= link_to "Categorías", categorias_path, class: "site-navbar__link #{'site-navbar__link--active' if current_page?(categorias_path)}" %>
+      </nav>
+
+      <div class="site-navbar__actions">
+        <% if persona_signed_in? %>
+          <%= link_to "Carrito", carrito_path, class: "site-navbar__action #{'site-navbar__action--active' if current_page?(carrito_path)}" %>
+          <%= link_to "Solicitudes", mis_solicitudes_path, class: "site-navbar__action #{'site-navbar__action--active' if current_page?(mis_solicitudes_path)}" %>
+          <%= link_to "Conversaciones", conversaciones_path, class: "site-navbar__action #{'site-navbar__action--active' if controller_name == 'conversaciones'}" %>
+          <%= link_to "Mi perfil", perfil_publico_path(current_persona.username), class: "site-navbar__action" %>
+          <%= link_to "Salir", destroy_persona_session_path, data: { turbo_method: :delete }, class: "btn btn--danger btn--xs" %>
+        <% else %>
+          <%= link_to "Iniciar sesión", new_persona_session_path, class: "btn btn--secondary btn--xs" %>
+          <%= link_to "Crear cuenta", new_persona_registration_path, class: "btn btn--primary btn--xs" %>
+        <% end %>
+        <% if persona_signed_in? && current_persona.roles.exists?(nombre_rol: "administrador") %>
+          <%= link_to "Admin", admin_root_path, class: "site-navbar__action site-navbar__action--admin #{'site-navbar__action--active' if controller_path.start_with?('admin/')}" %>
+        <% end %>
+      </div>
+    </header>
+
+    <%= yield %>
+  </body>
+</html>

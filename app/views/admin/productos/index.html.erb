@@ -1,0 +1,48 @@
+<section class="catalog-page">
+  <div class="catalog-card admin-reclamos-card">
+    <div class="admin-reclamos-header">
+      <div>
+        <h1>Administrar Productos</h1>
+        <p class="landing-auth__subtitle">Gestión de publicaciones</p>
+      </div>
+      <div class="landing-auth__actions">
+        <%= link_to "Agregar producto", new_admin_producto_path, class: "btn btn--primary" %>
+        <%= link_to "Volver al panel", admin_root_path, class: "btn btn--secondary" %>
+      </div>
+    </div>
+
+    <div class="admin-table-wrap">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Vendedor</th>
+            <th>Precio</th>
+            <th>Stock</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @productos.each do |producto| %>
+            <tr>
+              <td>#<%= producto.id %></td>
+              <td><%= truncate(producto.nombre, length: 40) %></td>
+              <td><%= producto.vendedor&.username %></td>
+              <td>$<%= producto.precio %></td>
+              <td><%= producto.stock %></td>
+              <td><%= producto.estado_publicacion %></td>
+              <td>
+                <div class="landing-auth__actions">
+                  <%= link_to "Editar", edit_admin_producto_path(producto), class: "btn btn--primary btn--xs" %>
+                  <%= button_to "Eliminar", admin_producto_path(producto), method: :delete, class: "btn btn--danger btn--xs", data: { turbo_confirm: "Eliminar producto #{producto.id}?" } %>
+                </div>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>

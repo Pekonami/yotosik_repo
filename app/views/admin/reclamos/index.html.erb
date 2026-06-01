@@ -1,0 +1,54 @@
+<section class="catalog-page">
+  <div class="catalog-card admin-reclamos-card">
+    <div class="admin-reclamos-header">
+      <div>
+        <h1>Reclamos (Admin)</h1>
+        <p class="landing-auth__subtitle">Gestión de reclamos</p>
+      </div>
+      <%= link_to "Volver al panel", admin_root_path, class: "btn btn--secondary" %>
+    </div>
+
+    <% if @reclamos.any? %>
+      <div class="admin-table-wrap">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Titulo</th>
+              <th>Tipo</th>
+              <th>Estado</th>
+              <th>Prioridad</th>
+              <th>Reclamante</th>
+              <th>Accion</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% @reclamos.each do |r| %>
+              <tr>
+                <td>#<%= r.id %></td>
+                <td><%= truncate(r.titulo, length: 45) %></td>
+                <td><span class="tag tag--tipo"><%= r.tipo.to_s.capitalize %></span></td>
+                <td>
+                  <span class="tag <%= "tag--estado-#{r.estado}" %>">
+                    <%= r.estado.to_s.capitalize %>
+                  </span>
+                </td>
+                <td>
+                  <span class="tag <%= "tag--prioridad-#{r.prioridad}" %>">
+                    <%= r.prioridad.to_s.capitalize %>
+                  </span>
+                </td>
+                <td><%= r.reclamante&.username %></td>
+                <td>
+                  <%= link_to "Ver", admin_reclamo_path(r), class: "btn btn--primary btn--xs" %>
+                </td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    <% else %>
+      <p>No hay reclamos por ahora.</p>
+    <% end %>
+  </div>
+</section>
